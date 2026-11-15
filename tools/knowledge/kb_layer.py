@@ -7,7 +7,7 @@
   {"rules": {"F-02": {"confirmed_by": "王小明", "status": "停用", ...}},   # 只寫要覆蓋的欄位
    "added": [{"dept": "fin", "id": "F-12", "principle": ..., ...}]}       # 部門新增條目
 """
-import sys, json
+import sys, os, json
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -16,6 +16,8 @@ import review_drafts as RD  # noqa: E402
 
 ROOT = HERE.parents[1]
 DATA = ROOT / "data"
+# 回收狀態檔；測試時可用環境變數 KB_STATE 指到別處，避免動到正式資料（2026-11-14）
+STATE = Path(os.environ.get("KB_STATE") or DATA / "kb_review_state.json")
 ORDER = ["proc", "fin", "acct", "intl", "aud", "jaud"]
 BASE = ["id", "principle", "question", "situation", "level", "window", "step", "tags", "src"]
 # 2026-11-13 新增（實測版調整，待小組討論確認）；stages 為 11/12 預留欄位，保留
@@ -32,8 +34,11 @@ def load_drafts():
 
 
 def load_state():
-    p = DATA / "kb_review_state.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"rules": {}, "added": []}
+    if not STATE.exists():
+        return {"rules": {}, "added": []}
+    s = json.loads(STATE.read_text(encoding="utf-8"))
+    s.setdefault("rules", {}); s.setdefault("added", [])
+    return s
 
 
 def _tags(v):
@@ -43,17 +48,20 @@ def _tags(v):
 
 
 def _defaults(row):
+    # 用「空值才補」而非 setdefault：部門新增條目可能帶 None 或空字串
     row["tags"] = _tags(row.get("tags"))
-    row.setdefault("category", CAT.get(row.get("level"), "一般檢查"))
-    if row["id"] in RD.USE_BOTH:
-        use = "事前會診＋履約後"
-    else:
-        use = "履約後查核" if row.get("step") == "下單後" else "事前會診"
-    row.setdefault("use", use)
-    row.setdefault("status", "有效")
-    for f in NEW:
-        row.setdefault(f, None)
-    return row
+    if not row.get("category"):
+        row["category"] = CAT.get(row.get("level"), "一般檢查")
+    if not row.get("level"):
+        row["level"] = "進階" if row["category"] == "進一步建議" else "一般"
+    if not row.get("use"):
+        if row["id"] in RD.USE_BOTH:
+            row["use"] = "事前會診＋履約後"
+        else:
+            row["use"] = "履約後查核" if row.get("step") == "下單後" else "事前會診"
+    if not row.get("status"):
+        row["status"] = "有效"
+    return {f: row.get(f) for f in FIELDS}
 
 
 def build():
@@ -74,12 +82,12 @@ def build():
                            impact=a["impact"], consequence=a["consequence"],
                            action={"what": a["what"], "to": a["to"], "when": a["when"]},
                            version_note=RD.DRAFT_NOTE + ("；類別由一般改列進一步建議，待部門判斷" if row["id"] in RD.UPGRADE else ""))
-            _defaults(row)
-            row.update({f: v for f, v in state["rules"].get(row["id"], {}).items() if f not in ORIGINAL and f != "id"})
-            rules.append({f: row.get(f) for f in FIELDS})
-        for n in state.get("added", []):
+            row = _defaults(row)
+            row.update({f: v for f, v in state["rules"].get(row["id"], {}).items() if f in FIELDS and f not in ORIGINAL and f != "id"})
+            rules.append(row)
+        for n in state["added"]:
             if n.get("dept") == k:
-                rules.append({f: v for f, v in _defaults(dict(n)).items() if f in FIELDS})
+                rules.append(_defaults(dict(n)))
         out.append({"key": k, "code": d.get("code"), "name": d["name"], "rules": rules})
     return out
 

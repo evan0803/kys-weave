@@ -15,6 +15,10 @@ html = tpl.replace("/*RULES_JSON*/null", json.dumps(rules, ensure_ascii=False, s
 html = html.replace("/*SAMPLES_JSON*/{}", json.dumps(samples, ensure_ascii=False))
 imgs = {p.stem: "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode() for p in (ROOT / "assets/islands").glob("*.webp")}
 html = html.replace("/*IMG_JSON*/{}", json.dumps(imgs))
+owners = {k: "data:image/webp;base64," + base64.b64encode((ROOT / f"assets/owners/{k}.webp").read_bytes()).decode() for k in ["proc","fin","acct","intl","aud","jaud"]}
+html = html.replace("/*OWNER_JSON*/{}", json.dumps(owners))
+badges = {k: "data:image/webp;base64," + base64.b64encode((ROOT / f"assets/owners/{k}-badge.webp").read_bytes()).decode() for k in ["proc","fin","acct","intl","aud","jaud"]}
+html = html.replace("/*BADGE_JSON*/{}", json.dumps(badges))
 out = ROOT / "out/live/kys-live.html"; out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
 print(out, f"{len(html.encode()):,} bytes")

@@ -12,21 +12,22 @@
   --r-bg:#fae3e6; --r-fg:#8f2335; --r-dot:#c2475b;
   --o-bg:#fdf0e6; --o-line:#e3b08a; --o-fg:#7a3412;
   --sim-bg:#fbf1d9; --sim-line:#c99a2e; --sim-fg:#6e4f05;
-  --f-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
-  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-display:"Noto Serif TC","PMingLiU","Songti TC",serif;
+  --f-body:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  --dept-fg:#3d4a57;--dept-tint:#eef1f4;--sel:#e3e9f4;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1a26; --paper:#17222e; --ink:#e6edf3; --muted:#a3b2c0; --line:#2a3a4b; --soft:#1d2a37; --sky:#1b2b3c;
   --navy:#9cc7e6; --accent:#4fb8d6; --on-accent:#0f1a26;
   --g-bg:#16301f; --g-fg:#7fd49c; --g-dot:#3f9e60; --y-bg:#33290f; --y-fg:#f0c75e; --y-dot:#c99a1a;
   --r-bg:#3a1a20; --r-fg:#f59aa7; --r-dot:#d4566a; --o-bg:#3a2516; --o-line:#8a5a35; --o-fg:#f4b98c;
-  --sim-bg:#33290f; --sim-line:#8a6d1f; --sim-fg:#f0c75e; color-scheme:dark}}
+  --sim-bg:#33290f; --sim-line:#8a6d1f; --sim-fg:#f0c75e; --dept-fg:#c9d3dc; --dept-tint:#1f2b37; --sel:#1d3048; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1a26; --paper:#17222e; --ink:#e6edf3; --muted:#a3b2c0; --line:#2a3a4b; --soft:#1d2a37; --sky:#1b2b3c;
   --navy:#9cc7e6; --accent:#4fb8d6; --on-accent:#0f1a26;
   --g-bg:#16301f; --g-fg:#7fd49c; --g-dot:#3f9e60; --y-bg:#33290f; --y-fg:#f0c75e; --y-dot:#c99a1a;
   --r-bg:#3a1a20; --r-fg:#f59aa7; --r-dot:#d4566a; --o-bg:#3a2516; --o-line:#8a5a35; --o-fg:#f4b98c;
-  --sim-bg:#33290f; --sim-line:#8a6d1f; --sim-fg:#f0c75e; color-scheme:dark}
+  --sim-bg:#33290f; --sim-line:#8a6d1f; --sim-fg:#f0c75e; --dept-fg:#c9d3dc; --dept-tint:#1f2b37; --sel:#1d3048; color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
@@ -98,6 +99,30 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;border-radius:999px;padding:6px 12px;white-space:nowrap}
 .pill.綠{background:var(--g-bg);color:var(--g-fg)} .pill.黃{background:var(--y-bg);color:var(--y-fg)} .pill.紅{background:var(--r-bg);color:var(--r-fg)}
 .pill.wait{background:var(--soft);color:var(--muted)}
+.stamp{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;white-space:nowrap}
+.stamp i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.stamp i svg{width:15px;height:15px;stroke-width:2.6}
+.stamp.g{color:var(--g-fg)} .stamp.g i{background:#2f8a4f}
+.stamp.y{color:var(--y-fg)} .stamp.y i{background:#8f6406}
+.stamp.r{color:var(--r-fg)} .stamp.r i{background:#b23a4e}
+.stamp.big{font-size:15px}
+.lbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.lbar a{text-decoration:none;border-radius:8px;padding:2px 4px}
+.lbar a:hover,.lbar a:focus-visible{background:var(--soft)}
+.meta{font-size:14px;color:var(--muted)}
+.cards{display:flex;flex-direction:column;gap:14px}
+.cards .dept{scroll-margin-top:16px}
+.dept .pics{display:flex;gap:6px;flex:none}
+.dept .pic{position:relative}
+.dept .pic .ofig{position:absolute;right:-8px;bottom:-6px;height:50px;width:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.dept .who .lm{display:inline-flex;align-items:center;gap:3px;margin-right:8px}
+.owner{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin-top:2px}
+.owner .tagname{border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:0 6px;font-weight:700;color:var(--ink)}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-bottom:1px dashed var(--line);padding:8px 0;font-size:15px}
+.prow img{width:34px;height:34px;object-fit:contain}
+.prow .pc{flex:1;min-width:160px;color:var(--muted);font-size:14px}
+.prow small{font-size:12px;color:var(--muted)}
+#depts{display:block}
 .plaza{display:flex;flex-wrap:wrap;align-items:center;gap:20px;background:var(--sky);border-radius:16px;padding:16px 20px}
 .plaza>img{width:150px;height:150px;object-fit:contain;flex:none}
 .plaza .t{font-size:20px;font-weight:700;font-family:var(--f-display);color:var(--navy)}
@@ -109,7 +134,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-vis
 .dept{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .dept .hd{display:flex;align-items:center;gap:12px}
 .dept .pic{width:84px;height:84px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--tint);flex:none}
-.dept .pic img{width:78px;height:78px;object-fit:contain}
+.dept .pic img:first-child{width:78px;height:78px;object-fit:contain}
 .dept .who{flex:1;min-width:0} .dept .who b{font-size:18px;display:block} .dept .who small{font-size:13px;color:var(--muted)}
 .dept p{margin:0;font-weight:500}
 .tip{display:flex;gap:8px;font-size:14px;color:var(--muted)}
@@ -145,6 +170,12 @@ details.fold>summary::-webkit-details-marker,details.tagdet>summary::-webkit-det
 details>summary small{font-weight:400;font-size:13px;color:var(--muted);margin-left:auto}
 details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
 details.fold[open],details.tagdet[open]{padding-bottom:14px}
+.gstep{margin:10px 0 4px;font-size:15px}
+.glist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.glist b{margin-right:6px}
+.gdep{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:6px}
+details.filt{margin-top:6px;font-size:13px;color:var(--muted)}
+details.filt>summary{cursor:pointer}
 .taglist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .taglist li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;border-bottom:1px dashed var(--line);padding:6px 0}
 .taglist .ev2{color:var(--muted);flex:1;min-width:160px}
@@ -178,6 +209,87 @@ details.fold[open],details.tagdet[open]{padding-bottom:14px}
 .mline small{display:block;font-size:13px;color:var(--muted)}
 .linkbtn{align-self:flex-start;min-height:44px;padding:8px 14px}
 .note-s{font-size:13px;color:var(--muted);margin:0}
+/* 部門入口、階段、送案前自我檢查、輕量回覆（11/15 規格 v0.3）：只用海軍藍與石板灰，不用紅黃綠 */
+.entrygrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px}
+.fl{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fl>.lab{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.isls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+button.isl{min-height:60px;padding:8px 10px;gap:10px;justify-content:flex-start;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0}
+button.isl img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--dept-tint);flex:none}
+button.isl b{display:block;font-size:15px;line-height:1.3}
+button.isl small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+button.isl>span{min-width:0}
+button.isl[aria-pressed="true"]{border:2px solid var(--navy);background:var(--sel);padding:7px 9px}
+label.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+label.fb select{font-size:15px}
+.stgs{display:flex;flex-direction:column;gap:8px}
+button.stg{min-height:48px;width:100%;justify-content:space-between;flex-wrap:wrap;text-align:left;background:var(--paper);padding:8px 14px;gap:4px 10px}
+button.stg small{font-size:12px;color:var(--muted)}
+button.stg[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--paper);font-weight:700}
+button.stg[aria-pressed="true"] small{color:var(--paper);opacity:.85}
+.stag{font-size:12px;border:1px dashed var(--dept-fg);color:var(--dept-fg);border-radius:999px;padding:0 8px}
+.esum{background:var(--dept-tint);color:var(--dept-fg);border-radius:10px;padding:10px 14px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.simnote{background:var(--dept-tint);color:var(--dept-fg);border-radius:10px;padding:8px 12px;font-size:14px}
+.draftbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.draftbar[hidden],.stag[hidden]{display:none}
+.draftbar button{min-height:44px;padding:6px 14px}
+.selfchk{border:1px dashed var(--dept-fg);background:var(--dept-tint);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.selfchk .shd{display:flex;align-items:center;gap:12px}
+.selfchk .spics{display:flex;flex:none}
+.selfchk .spics img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--paper);border:2px solid var(--dept-tint)}
+.selfchk .spics img+img{margin-left:-10px}
+.selfchk b{font-size:17px;color:var(--ink)}
+.slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.slist li{display:flex;gap:8px;font-size:15px;color:var(--ink)}
+.slist li .i{color:var(--dept-fg);margin-top:3px}
+.slist small{font-size:12px;color:var(--muted)}
+.selfchk details>summary{cursor:pointer;font-size:14px;color:var(--dept-fg);min-height:44px;display:flex;align-items:center}
+.scount{font-size:13px;color:var(--dept-fg)}
+.selfchk .scnt{display:inline-block;margin-left:10px;font-size:13px;font-weight:700;color:var(--paper);background:var(--navy);border-radius:999px;padding:1px 10px;vertical-align:middle}
+.slist .sreason{display:block;font-size:13px;color:var(--dept-fg)}
+.slist .sv{display:inline-block;font-size:12px;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:0 6px;margin-right:6px}
+.slist .sv.need{border-color:var(--navy);color:var(--navy);font-weight:700}
+.pchip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--dept-fg);border:1px dashed var(--dept-fg);border-radius:999px;padding:2px 10px}
+.rprog{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--dept-fg)}
+.rprog .pbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.rprog .pbar i{display:block;height:100%;background:var(--navy);border-radius:4px}
+.reply{border-top:1px dashed var(--line);background:var(--soft);margin:4px -16px -16px;padding:10px 16px 14px;border-radius:0 0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.reply .rlab{font-size:12px;color:var(--muted)}
+.reply .rrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+button.rbtn{min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--dept-fg);background:var(--paper);color:var(--dept-fg)}
+button.rbtn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--paper);font-weight:700}
+.reply select{font-size:14px;min-height:44px;padding:6px 10px}
+.reply input{font:inherit;font-size:14px;width:100%;min-height:44px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.rst{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.rauto{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--dept-fg)}
+/* 結論總覽（11/15 Evan：先看結論、再展開細節） */
+.ovhd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.ovhd h3{font-size:18px;font-family:var(--f-display)}
+.ovhd .linkbtn{margin-left:auto;min-height:44px;padding:6px 14px;font-size:14px}
+.overview{display:flex;flex-direction:column;gap:8px}
+details.orow{border:1px solid var(--line);border-radius:12px;background:var(--paper);scroll-margin-top:16px}
+details.orow.self{border-style:dashed;border-color:var(--dept-fg)}
+details.orow>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 14px;min-height:56px}
+details.orow>summary::-webkit-details-marker{display:none}
+details.orow>summary:hover{background:var(--soft);border-radius:12px}
+details.orow[open]>summary{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+.orow .oimgs{display:flex;gap:2px;flex:none}
+.orow .oimgs img{width:34px;height:34px;object-fit:contain}
+.orow .on{font-size:16px;min-width:5.5em}
+.orow .oc{flex:1 1 220px;min-width:0;color:var(--ink);font-size:14px}
+.orow summary small{font-size:12px;color:var(--muted)}
+.orow .ochev{margin-left:auto;color:var(--muted);display:inline-flex;transition:transform .15s}
+.orow[open] .ochev{transform:rotate(90deg)}
+.orow .obody{padding:12px 14px 14px}
+.orow .obody>.dept{border:0;padding:0}
+.orow .obody>.dept .reply{margin:4px 0 0;border-radius:10px;border:1px dashed var(--line)}
+.orow .obody>.selfchk{border:0;background:transparent;padding:0}
+.orow .obody>.dept>.hd{flex-wrap:wrap}
+.orow .obody>.dept .who{flex:1 1 160px}
+@media (max-width:520px){.orow .obody>.dept .pic{width:64px;height:64px}.orow .obody>.dept .pic img:first-child{width:58px;height:58px}.orow .obody>.dept .pic .ofig{height:38px}}
+@media (max-width:760px){.entrygrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.isls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .file{flex-wrap:wrap;row-gap:4px}.file .nm{flex:1 1 calc(100% - 40px)}.file small{margin-left:36px;flex:1 1 auto;min-width:0;white-space:normal}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -185,7 +297,7 @@ details.fold[open],details.tagdet[open]{padding-bottom:14px}
 <header>
   <div class="brand">
     <div class="logo"><svg class="i" width="30" height="30" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M7 3v18M12 3v18M17 3v18"/></svg></div>
-    <div><h1>經緯島實測會診台</h1><p class="sub">上傳案件檔 → AI 整理重點 → 六部門同步會診 → 會診單</p></div>
+    <div><h1>經緯島實測會診台</h1><p class="sub">選提案部門與階段 → 上傳案件檔 → AI 整理重點 → 其他部門同步會診 → 會診單</p></div>
   </div>
   <div class="sim"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3M7 15h10"/></svg>模擬環境・只放虛構資料</div>
 </header>
@@ -194,10 +306,20 @@ details.fold[open],details.tagdet[open]{padding-bottom:14px}
 
 <section class="card" id="s1">
   <h2><svg class="i" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path data-icon="upload"/></svg>步驟 1・送件</h2>
-  <div class="row">
-    <label class="f" for="entry">從哪個部門送件<select id="entry"></select></label>
-    <label class="f" for="stage">案件走到哪一步<select id="stage"></select></label>
+  <div class="simnote draftbar" id="draftBar" hidden></div>
+  <div class="entrygrid">
+    <div class="fl">
+      <span class="lab" id="islLab">從哪個部門提案（點選島嶼）</span>
+      <div class="isls" id="isls" role="group" aria-labelledby="islLab"></div>
+      <label class="fb" for="entry">點不到時也可以用清單：<select id="entry"></select></label>
+    </div>
+    <div class="fl">
+      <span class="lab"><span id="stgLab">案件走到哪一階段</span><span class="stag" id="stageTag"></span></span>
+      <div class="stgs" id="stgs" role="group" aria-labelledby="stgLab"></div>
+      <select id="stage" hidden aria-hidden="true"></select>
+    </div>
   </div>
+  <div class="esum" id="esum" aria-live="polite"></div>
   <button type="button" class="drop" id="drop">
     <span class="ftypes">
       <span class="ftype"><span style="color:var(--g-fg)"><svg class="i" width="30" height="30" viewBox="0 0 24 24" stroke-width="1.7" aria-hidden="true"><path data-icon="excel"/></svg></span>Excel</span>
@@ -221,26 +343,26 @@ details.fold[open],details.tagdet[open]{padding-bottom:14px}
 <section class="card off" id="s2">
   <h2><svg class="i" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path data-icon="spark"/></svg>步驟 2・AI 整理重點，請你確認</h2>
   <div id="summary"><p class="note-s">送件後，AI 會先讀完檔案，整理出標的、預算、各家廠商條件，並判斷這件案子有哪些特徵（觸發標籤，例如首次交易、外幣計價），每項都附依據。特徵決定要查哪些部門規則；預設收合，需要時再展開增減。</p></div>
-  <div class="row"><button class="primary" id="bConsult" type="button" disabled><svg class="i" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path data-icon="hub"/></svg>送進經緯廣場，六部門同步會診</button></div>
+  <div class="row"><button class="primary" id="bConsult" type="button" disabled><svg class="i" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path data-icon="hub"/></svg>送進經緯廣場，其他部門同步會診</button></div>
   <p class="status" id="st2" aria-live="polite"></p>
 </section>
 
 <section class="card off" id="s3">
   <div class="row" style="justify-content:space-between">
-    <h2><svg class="i" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path data-icon="hub"/></svg>步驟 3・六部門同步會診</h2>
+    <h2><svg class="i" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path data-icon="hub"/></svg>步驟 3・各部門同步會診</h2>
     <div class="legend" id="legend"></div>
   </div>
   <div class="plaza">
     <img id="plazaImg" alt="經緯廣場插畫">
     <div style="flex:1;min-width:240px;display:flex;flex-direction:column;gap:6px">
-      <div class="t">案件送進經緯廣場，六座島同步回覆意見</div>
-      <div class="d">每座島代表一個部門，各自依自己的規則看案子，提出意見給採購處參考。是否採納、何時送出，由採購處決定。</div>
+      <div class="t">案件送進經緯廣場，其他島同步回覆意見</div>
+      <div class="d">每座島代表一個部門。提案部門只收意見、自己做送案前自我檢查；其他部門各自依規則看案子，提出意見給提案部門參考。是否採納、何時送出，由提案部門決定。</div>
       <div class="mini" id="mini"></div>
     </div>
   </div>
   <details class="fold" id="deptBox"><summary id="deptSum"></summary>
   <div class="depts" id="depts"></div>
-  <p class="note-s">稽核處固定最後回覆，會參考其他部門的意見。「規則命中」是依觸發標籤自動找出的條目，AI 再判斷是否真的成立。綠燈部門只回一句話。</p>
+  <p class="note-s">會診時稽核處與聯稽合為「稽核／聯稽」一個單位，固定最後回覆，會參考其他部門的意見。「規則命中」是依觸發標籤自動找出的條目，AI 再判斷是否真的成立。完整意見見步驟 4。</p>
   </details>
 </section>
 
@@ -262,11 +384,26 @@ details.fold[open],details.tagdet[open]{padding-bottom:14px}
 const KB = /*RULES_JSON*/null;
 const ISLAND = /*IMG_JSON*/{};
 const SAMPLES = /*SAMPLES_JSON*/{};
+// 視覺 B 案「顏色只給燈號」（2026-11-14）：部門一律石板灰，辨識靠地標圖示＋島名＋島主
 const META = {
-  proc:{island:"採購交易所",color:"#1f7a6f",tint:"#ddf0ed"}, fin:{island:"財務金庫",color:"#a5660c",tint:"#f8ecd8"},
-  acct:{island:"會計帳房",color:"#3f7a2f",tint:"#e3f0de"}, intl:{island:"國際航港",color:"#2a62a3",tint:"#dfe9f6"},
-  aud:{island:"稽核瞭望台",color:"#b0384b",tint:"#f8e1e5"}, jaud:{island:"聯稽明鏡堂",color:"#6c4aa3",tint:"#ece5f6"}};
+  proc:{island:"採購交易所"}, fin:{island:"財務金庫"}, acct:{island:"會計帳房"},
+  intl:{island:"國際航港"}, aud:{island:"稽核瞭望台"}, jaud:{island:"聯稽明鏡堂"}};
+Object.values(META).forEach(m => Object.assign(m, {color: "var(--dept-fg)", tint: "var(--dept-tint)"}));
+const OWNER_IMG = /*OWNER_JSON*/{};
+const OWNER_NAME = {proc:"Evan",fin:"Jay",acct:"Maurice",intl:"Willy",aud:"Jill",jaud:"Eric"};
+const OWNER_BADGE = /*BADGE_JSON*/{};
 const ICON = {
+  confirm:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 10-4.5M15 19l2 2 5-5",
+  discuss:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7M18 15a6 6 0 0 1 4 5.6V21",
+  wait:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+  selfcheck:"M5 4h14v16H5zM9 9h6M9 13h6M9 17h3",
+  lm_proc:"M3 9l2-5h14l2 5M3 9h18M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M5 12v8h14v-8M10 20v-5h4v5",
+  lm_fin:"M4 4h16v16H4zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 9v-1.5M12 16.5V15M7 20v1M17 20v1",
+  lm_acct:"M4 4h16v16H4zM4 9h16M4 15h16M8 6.5h.01M11 6.5h.01M9 12h.01M13 12h.01M16 12h.01M8 17.5h.01M14 17.5h.01",
+  lm_intl:"M12 5a2 2 0 1 0 0-.01M12 7v14M8 10h8M5 14a7 7 0 0 0 14 0M5 14l-1.5 1.5M19 14l1.5 1.5",
+  lm_aud:"M8 21l2-12h4l2 12M7 9h10M8 9V6l4-3 4 3v3M9.2 15h5.6",
+  lm_jaud:"M12 3c3 0 5 2.5 5 6s-2 6-5 6-5-2.5-5-6 2-6 5-6zM12 15v4M8 21h8M10 7.5c.5-1 1.2-1.5 2-1.5",
+  lm_plaza:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 4v16M12 3v18M16 4v16M4 8h16M3 12h18M4 16h16",
   upload:"M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3",
   spark:"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z",
   hub:"M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v4M12 18v4M4.2 7l3.5 2M16.3 15l3.5 2M4.2 17l3.5-2M16.3 9l3.5-2",
@@ -290,7 +427,6 @@ const ICON = {
 };
 const LIGHT = {"綠":{name:"無意見",legend:"無意見",d:ICON.ok},"黃":{name:"建議討論",legend:"建議討論或補充資訊",d:ICON.talk},"紅":{name:"強烈建議",legend:"強烈建議（事項較嚴重）",d:ICON.bang}};
 const LIGHTS = Object.keys(LIGHT);
-const STAGES = ["1 PR收件","2 標單確認","3 詢價","4 廠商報價","5 規格確認","6 報價分析","7 議價","8 議價說明","下單後"];
 const ALL_TAGS = [...new Set(KB.depts.flatMap(d => d.rules.flatMap(r => r.tags)))].filter(t => !t.startsWith("（")).sort((a,b)=>a.localeCompare(b,"zh-Hant"));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -300,25 +436,10 @@ const rowIcon = k => /預算|價|金額|幣/.test(k) ? ICON.coin : /貿易|原�
 const VCOLOR = {normal:"var(--g-dot)", caution:"var(--y-dot)", risk:"var(--r-dot)"};
 
 let sample = null, downloads = null;
-const state = {files: [], extracted: null, tags: new Set(), tagEvidence: new Map(), results: {}, running: false, phase: 0, statuses: {}, history: [], consolidated: null, consolidateNote: "", seconds: null};
-
-/* ---------- 初始化 ---------- */
-document.querySelectorAll("path[data-icon]").forEach(p => p.setAttribute("d", ICON[p.dataset.icon]));
-$("entry").innerHTML = KB.depts.map(d => `<option value="${d.key}">${esc(d.name)}</option>`).join("");
-$("stage").innerHTML = STAGES.map(s => `<option${s.startsWith("6") ? " selected" : ""}>${esc(s)}</option>`).join("");
-$("plazaImg").src = ISLAND.plaza || "";
-$("legend").innerHTML = LIGHTS.map(l => `<span class="pill ${l}">${svg(LIGHT[l].d, 18, 2.4)}<b>${l}燈</b>：${LIGHT[l].legend}</span>`).join("");
-$("mini").innerHTML = KB.depts.map(d => `<span><img src="${ISLAND[d.key] || ""}" alt="">${META[d.key].island}</span>`).join("");
-renderSteps(); renderDepts();
-(async () => {
-  try { sample = await window.claude?.use("sample"); } catch { sample = null; }
-  try { downloads = await window.claude?.use("downloads"); } catch { downloads = null; }
-  if (!sample) setStatus("st1", "這個畫面無法呼叫 Claude（請在 claude.ai 開啟本頁）。仍可上傳並預覽檔案。", true);
-  if (!downloads) { $("bCsv").hidden = true; $("bMd").hidden = true; }
-})();
+const state = {files: [], extracted: null, tags: new Set(), tagEvidence: new Map(), results: {}, running: false, phase: 0, statuses: {}, history: [], consolidated: null, consolidateNote: "", seconds: null, replies: {}, changed: false, selfJudge: null};
 
 function renderSteps() {
-  const names = [["送件", ICON.upload], ["AI 整理重點", ICON.spark], ["六部門會診", ICON.hub], ["會診結果", ICON.clip]];
+  const names = [["送件", ICON.upload], ["AI 整理重點", ICON.spark], ["部門會診", ICON.hub], ["會診結果", ICON.clip]];
   $("steps").innerHTML = names.map(([n, d], i) => {
     const cls = i < state.phase ? "done" : i === state.phase ? "now" : "";
     const stt = cls === "done" ? "已完成" : cls === "now" ? "目前在這一步" : "尚未開始";
@@ -339,6 +460,120 @@ function errCopy(e) {
   return "連線或服務暫時有問題，請再按一次。";
 }
 const deptName = k => KB.depts.find(d => d.key === k)?.name || k;
+const GROUP_FALLBACK = {S: "audit", U: "audit"};
+const groupOf = d => d.consult_group || d.rules.find(r => r.consult_group)?.consult_group || GROUP_FALLBACK[d.code] || d.key;
+const UNITS = (() => {
+  const m = new Map();
+  for (const d of KB.depts) { const g = groupOf(d); if (!m.has(g)) m.set(g, []); m.get(g).push(d); }
+  return [...m.values()].map(ds => ({key: ds.map(d => d.key).join("_"), code: ds.map(d => d.code).join("／"),
+    name: ds[0].consult_group || (ds.length === 1 ? ds[0].name : ds.map(d => d.name.replace(/處$/, "")).join("／")),
+    members: ds.map(d => d.key), rules: ds.flatMap(d => d.rules.map(r => ({...r, from: d.key})))}));
+})();
+const isLast = u => u.members.includes("aud");
+const SC = {綠: "g", 黃: "y", 紅: "r"};
+const stamp = (l, txt, size) => `<span class="stamp ${SC[l]}${size ? " " + size : ""}"><i>${svg(LIGHT[l].d, 15, 2.6)}</i>${txt}</span>`;
+
+/* ---------- 提案方與階段（11/15 定案：提案部門不出燈號；階段讀 rules.json 的 flows） ---------- */
+const unitOf = key => UNITS.find(u => u.members.includes(key));
+const proposer = () => unitOf($("entry").value) || UNITS[0];
+const opUnits = () => UNITS.filter(u => u !== proposer());   // 提案方以外、給意見的單位
+const POINTS = Array.isArray(KB.points) && KB.points.length ? KB.points : ["詢價前", "決標前", "送簽前", "付款前", "履約後"];
+const flowAll = key => KB.flows?.[unitOf(key)?.name] || {note: "", stages: []};
+const flowOf = key => (flowAll(key).stages || []).filter(s => s.menu !== false);
+const stageLabel = s => `${s.no} ${s.name}`;
+function fillStages(key, pick) {
+  const labels = flowOf(key).map(stageLabel);
+  const v = labels.includes(pick) ? pick : (key === "proc" ? labels[2] : labels[0]) ?? labels[0];
+  $("stage").innerHTML = labels.map(s => `<option${s === v ? " selected" : ""}>${esc(s)}</option>`).join("");
+}
+const curStage = () => flowOf($("entry").value).find(s => stageLabel(s) === $("stage").value);
+const curPoint = () => curStage()?.point || "";
+const laterPoints = () => { const i = POINTS.indexOf(curPoint()); return i < 0 ? [] : POINTS.slice(i + 1).filter(p => p !== "履約後"); };
+const ownerOf = u => u.members.map(k => OWNER_NAME[k]).join("、");
+function renderEntry() {
+  // Evan 11/15：採購處（正式流程）不標字；其他部門只標「示意流程」
+  const key = $("entry").value, p = proposer(), st = curStage(), note = p.name === "採購處" ? "" : "示意流程";
+  $("isls").innerHTML = KB.depts.map(d => `<button type="button" class="isl" data-k="${d.key}" aria-pressed="${d.key === key}"><img src="${OWNER_BADGE[d.key] || ""}" alt="島主 ${esc(OWNER_NAME[d.key])}"><span><b>${esc(d.name)}</b><small>${esc(META[d.key].island)}</small></span></button>`).join("");
+  $("stgs").innerHTML = flowOf(key).map(s => `<button type="button" class="stg" data-s="${esc(stageLabel(s))}" aria-pressed="${stageLabel(s) === $("stage").value}"><span>${esc(stageLabel(s))}</span><small>決定點：${esc(s.point)}</small></button>`).join("");
+  $("stageTag").textContent = note;
+  $("stageTag").hidden = !note;
+  const later = laterPoints(), n = opUnits().length;
+  $("esum").innerHTML = `<span>提案方 <b>${esc(p.name)}</b>（${esc(ownerOf(p))}）・階段 <b>${esc($("stage").value || "—")}</b></span>
+    <span>本次決定點 <b>${esc(st?.point || "—")}</b>${later.length ? `，之後的${esc(later.join("、"))}也一併檢查` : ""}</span>
+    <span>其他 ${n} 個單位給意見${isLast(p) ? "" : "，稽核／聯稽最後回覆"}</span>`;
+  $("isls").querySelectorAll("button.isl").forEach(b => b.onclick = () => setEntry(b.dataset.k));
+  $("stgs").querySelectorAll("button.stg").forEach(b => b.onclick = () => setStage(b.dataset.s));
+}
+function blockedWhileRunning() { if (state.running) { setStatus("st1", "會診進行中，請等結果出來再換提案部門或階段。", true); renderEntry(); return true; } return false; }
+function setEntry(key) {
+  if (blockedWhileRunning()) return;
+  $("entry").value = key; fillStages(key);
+  afterSelChange(true);
+}
+function setStage(label) {
+  if (blockedWhileRunning()) return;
+  $("stage").value = label; afterSelChange(true);
+}
+// 已經會診過時換提案方或階段：結果不再適用，清空後請重新會診
+function afterSelChange(changed) {
+  if (changed && Object.keys(state.results).length) {
+    Object.assign(state, {results: {}, replies: {}, statuses: {}, history: [], seconds: null, changed: true, selfJudge: null});
+    clearDraft(); $("bAgain").disabled = true;
+    setStatus("st2", "入口或階段已變更，請重新會診。");
+  }
+  renderEntry();
+  if (state.extracted) renderSummary();
+  renderDepts(); renderReport();
+}
+
+/* ---------- 瀏覽器草稿（11/15 評估：會診單＝正式紀錄、瀏覽器暫存＝草稿；存不了時頁面照常運作） ---------- */
+const DRAFT_KEY = "kys-live-draft-v1";
+const nowText = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+function saveDraft() {
+  if (!state.extracted || !Object.keys(state.results).length || state.running) return;
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({v: 1, at: nowText(), entry: $("entry").value, stage: $("stage").value, memo: $("memo").value,
+      files: state.files.filter(f => f.text).map(f => ({name: f.name, kind: f.kind, text: f.text})),
+      extracted: state.extracted, extractSecs: state.extractSecs, seconds: state.seconds, tags: [...state.tags], tagEvidence: [...state.tagEvidence],
+      results: state.results, replies: state.replies, selfJudge: state.selfJudge, statuses: state.statuses, history: state.history}));
+  } catch { /* 無痕模式或空間不足：不存草稿 */ }
+}
+function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch {} }
+function readDraft() { try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); return d && d.v === 1 && d.extracted && d.results ? d : null; } catch { return null; } }
+function offerDraft() {
+  const d = readDraft(), bar = $("draftBar"); if (!d) return;
+  bar.innerHTML = `${svg(ICON.doc, 18)}<span>有上次的會診草稿（${esc(d.at)}・${esc(d.extracted.title || "案件")}），要接續嗎？</span><button type="button" class="dark" id="bDraftYes">接續草稿</button><button type="button" id="bDraftNo">捨棄</button>`;
+  bar.hidden = false;
+  $("bDraftYes").onclick = () => { resumeDraft(d); bar.hidden = true; };
+  $("bDraftNo").onclick = () => { clearDraft(); bar.hidden = true; };
+}
+function resumeDraft(d) {
+  if (KB.depts.some(x => x.key === d.entry)) { $("entry").value = d.entry; fillStages(d.entry, d.stage); }
+  Object.assign(state, {files: (d.files || []).map(f => ({...f, icon: /^Excel/.test(f.kind) ? ICON.excel : ICON.doc})), extracted: d.extracted, extractSecs: d.extractSecs, seconds: d.seconds,
+    tags: new Set(d.tags || []), tagEvidence: new Map(d.tagEvidence || []), results: d.results || {}, replies: d.replies || {}, selfJudge: d.selfJudge || null, statuses: d.statuses || {}, history: d.history || [], changed: false});
+  $("memo").value = d.memo || "";
+  renderEntry(); renderFiles(); renderSummary();
+  ["s2", "s3"].forEach(i => $(i).classList.remove("off")); $("bConsult").disabled = false; $("bAgain").disabled = false;
+  renderDepts(); renderReport(); setPhase(3);
+  setStatus("st1", "已接續上次的會診草稿。正式紀錄請以下載的會診單為準。");
+}
+
+/* ---------- 初始化 ---------- */
+document.querySelectorAll("path[data-icon]").forEach(p => p.setAttribute("d", ICON[p.dataset.icon]));
+$("entry").innerHTML = KB.depts.map(d => `<option value="${d.key}">${esc(d.name)}（${esc(META[d.key].island)}）</option>`).join("");
+$("entry").value = "proc"; fillStages("proc");
+$("entry").onchange = () => setEntry($("entry").value);
+$("plazaImg").src = ISLAND.plaza || "";
+$("legend").innerHTML = LIGHTS.map(l => stamp(l, `${l}燈：${LIGHT[l].legend}`)).join("");
+$("mini").innerHTML = KB.depts.map(d => `<span><img src="${ISLAND[d.key] || ""}" alt="">${svg(ICON["lm_" + d.key], 14, 2)}${META[d.key].island}</span>`).join("");
+renderSteps(); renderEntry(); renderDepts(); offerDraft();
+(async () => {
+  try { sample = await window.claude?.use("sample"); } catch { sample = null; }
+  try { downloads = await window.claude?.use("downloads"); } catch { downloads = null; }
+  if (!sample) setStatus("st1", "這個畫面無法呼叫 Claude（請在 claude.ai 開啟本頁）。仍可上傳並預覽檔案。", true);
+  if (!downloads) { $("bCsv").hidden = true; $("bMd").hidden = true; }
+})();
+
 
 /* ---------- 步驟 1：檔案 ---------- */
 const drop = $("drop"), pick = $("pick");
@@ -372,7 +607,7 @@ function workbookText(wb) {
   }).join("\n\n").slice(0, 60000);
 }
 function renderFiles() {
-  $("files").innerHTML = state.files.map((f, i) => `<div class="file"><span style="color:var(--g-fg)">${svg(f.icon, 24)}</span><span class="nm">${esc(f.name)}</span><small>${esc(f.kind)}</small><span style="color:var(--g-fg)" role="img" aria-label="已讀取">${svg(ICON.ok, 20, 2.2)}</span><button type="button" data-i="${i}" aria-label="移除 ${esc(f.name)}">移除</button></div>`).join("");
+  $("files").innerHTML = state.files.map((f, i) => `<div class="file"><span style="color:var(--dept-fg)">${svg(f.icon, 24)}</span><span class="nm" title="${esc(f.name)}">${esc(f.name)}</span><small>${esc(f.kind)}</small><span style="color:var(--navy)" role="img" aria-label="已讀取">${svg(ICON.ok, 20, 2.2)}</span><button type="button" data-i="${i}" aria-label="移除 ${esc(f.name)}">移除</button></div>`).join("");
   $("files").querySelectorAll("button").forEach(b => b.onclick = () => { state.files.splice(+b.dataset.i, 1); renderFiles(); });
 }
 function loadSample(key) {
@@ -382,7 +617,8 @@ function loadSample(key) {
   const bin = Uint8Array.from(atob(s.b64), c => c.charCodeAt(0));
   const wb = XLSX.read(bin, {type: "array"});
   state.files = [{name: s.name, kind: `Excel・${wb.SheetNames.length} 張工作表`, icon: ICON.excel, text: workbookText(wb)}];
-  $("entry").value = "proc"; $("stage").value = "6 報價分析"; $("memo").value = s.memo;
+  if (!state.running) { $("entry").value = "proc"; fillStages("proc", "3 報價與規格分析"); afterSelChange(true); }
+  $("memo").value = s.memo;
   renderFiles(); setStatus("st1", "已載入範例檔（全部為虛構資料）。按「請 AI 整理重點」開始。");
 }
 $("bSample").onclick = () => loadSample("chiller");
@@ -390,14 +626,32 @@ $("bSample2").onclick = () => loadSample("simple");
 
 /* ---------- 共用：階段、預算、標籤 ---------- */
 const TAG_TYPE = KB.tagTypes || {};
-const WHEN = ["議價中", "決標前", "送簽前", "付款前"];
+const WHEN = ["詢價前", "議價中", "決標前", "送簽前", "付款前"];
 const OWNER = ["採購現在行動", "轉請其他部門處理", "僅供知悉"];
 const IMPACT = {L1: "影響決標或評選", L2: "議價或條件可處理", L3: "程序備忘"};
+const ADV = "進一步建議", GEN = "一般檢查";
+const VAGUE = /建議評估|請注意|宜留意|加強控管/;
+// Evan 11/15：廠商代稱一律用 A、B、C（不用甲、乙、丙）
+const VENDOR_RULE = "稱呼廠商一律用「A 廠」「B 廠」「C 廠」（依檔案中的代號或出現順序），不要用甲、乙、丙。";
+// 保險：AI 若仍寫「甲廠／乙廠／丙廠」或廠商名稱只寫「甲」，程式改成 A／B／C
+const ABC = {甲: "A", 乙: "B", 丙: "C"};
+const fixVendor = o => o == null ? o : JSON.parse(JSON.stringify(o).replace(/([甲乙丙])廠/g, (m, c) => `${ABC[c]} 廠`).replace(/"name":"([甲乙丙])"/g, (m, c) => `"name":"${ABC[c]} 廠"`));
+// 會診只用「有效」且非「履約後查核」的規則（11/13 指令第 2 節第 4 點：下單後規則保留在知識庫，但不進會診）
+const eligible = r => (r.status || "有效") === "有效" && r.use !== "履約後查核";
+// 11/15 定案「目前和之後的決定點都算」：規則的 points（去掉履約後）只要有一個不早於本次決定點就挑進來
+function pointOk(r) {
+  const i = POINTS.indexOf(curPoint());
+  if (i < 0 || !Array.isArray(r.points)) return true;
+  return r.points.filter(p => p !== "履約後").some(p => POINTS.indexOf(p) >= i);
+}
+const pool = d => d.rules.filter(r => eligible(r) && pointOk(r));
+const catOf = r => r.category || (r.level === "進階" ? ADV : GEN);
 const STATUS = ["待處理", "已處理", "不適用"];
-// 階段 → 預算處理：1～3 尚無報價不比對；4～6 議價前只顯示參考；7～8 議價後提醒；下單後不比對
+// 階段 → 預算處理（讀採購處階段的 steps＝原八步）：1～3 尚無報價不比對；4～6 議價前只顯示參考；7～8 議價後提醒；下單後不比對。其他部門提案不比對
 function budgetMode() {
-  const i = STAGES.indexOf($("stage").value);
-  return i >= 3 && i <= 5 ? "pre" : i >= 6 && i <= 7 ? "post" : "none";
+  if ($("entry").value !== "proc") return "none";
+  const nums = (curStage()?.steps || []).map(s => parseInt(s, 10)).filter(n => !isNaN(n));
+  return nums.some(n => n >= 4 && n <= 6) ? "pre" : nums.some(n => n === 7 || n === 8) ? "post" : "none";
 }
 const MODE_NAME = {pre: "議價前", post: "議價後", none: ""};
 const num = v => { const n = Number(String(v ?? "").replace(/[^\d.]/g, "")); return isFinite(n) && n > 0 ? n : 0; };
@@ -423,8 +677,8 @@ $("bExtract").onclick = async () => {
   const mode = budgetMode();
   const prompt = `你是遠東集團採購處的案件整理助理。以下是一件採購案的送件資料（模擬資料）。請整理重點，供六個部門（採購、財務、會計、國際事務、稽核、聯稽）會診使用。
 
-入口部門：${deptName($("entry").value)}
-目前階段：${$("stage").value}${mode === "pre" ? "（議價前）" : mode === "post" ? "（議價後）" : ""}
+提案部門：${deptName($("entry").value)}
+目前階段：${$("stage").value}（決定點：${curPoint() || "—"}）${mode === "pre" ? "（議價前）" : mode === "post" ? "（議價後）" : ""}
 補充說明：${$("memo").value || "（無）"}
 
 觸發標籤清單（只能從這份清單挑）：
@@ -436,13 +690,13 @@ ${texts || "（只有圖片，見附圖）"}
 
 只回覆一個 JSON 物件，格式：
 {"title":"案件名稱","item":"標的與數量","budget":"預算（含幣別）","budget_ntd":預算數字（新台幣、未稅；查無填 0）,"stage":"目前階段","evaluation":"評選方式",
- "vendors":[{"name":"廠商簡稱（如：甲）","role":"身分（如：原廠代理、貿易商）","price":"報價總額（含幣別，取整到萬）","price_ntd":報價總額數字（新台幣、未稅，只含設備與附屬費用，不含電費等營運成本；查無填 0）,"note":"一句補充（如 10 年電費、加權分數）",
+ "vendors":[{"name":"廠商簡稱（如：A 廠）","role":"身分（如：原廠代理、貿易商）","price":"報價總額（含幣別，取整到萬）","price_ntd":報價總額數字（新台幣、未稅，只含設備與附屬費用，不含電費等營運成本；查無填 0）,"note":"一句補充（如 10 年電費、加權分數）",
    "items":[{"k":"兩到三字的項目名（幣別／貿易／付款／往來／規格／原產地／交期／保固）","v":"10 字內的內容","level":"normal|caution|risk"}]}],
  "tags":[{"tag":"觸發標籤","evidence":"證據位置或原文片段"}],"flags":["值得各部門注意的事實，每條一句，最多 6 條"]}
 每家廠商 items 挑最重要的 4 項；level：一般為 normal，值得討論為 caution，可能有嚴重風險為 risk。
-${mode === "pre" ? "本案在議價前，報價高於預算是常態：items 不要列預算或超預算，flags 也不要提預算超支。\n" : ""}所有文字用臺灣繁體中文。只根據資料，不要編造；資料沒有的寫「未載明」。`;
+${mode === "pre" ? "本案在議價前，報價高於預算是常態：items 不要列預算或超預算，flags 也不要提預算超支。\n" : ""}${VENDOR_RULE}所有文字用臺灣繁體中文。只根據資料，不要編造；資料沒有的寫「未載明」。`;
   try {
-    const out = await sample.json(prompt, {modelTier: "default", ...(imgs.length ? {images: imgs} : {})});
+    const out = fixVendor(await sample.json(prompt, {modelTier: "default", ...(imgs.length ? {images: imgs} : {})}));
     if (!out || !Array.isArray(out.vendors)) throw {code: "invalid_json"};
     if (mode === "pre") out.vendors.forEach(v => { v.items = (v.items || []).filter(r => !/預算/.test(String(r.k) + String(r.v))); });
     state.extracted = out;
@@ -453,7 +707,7 @@ ${mode === "pre" ? "本案在議價前，報價高於預算是常態：items 不
     }
     state.tags = new Set(state.tagEvidence.keys());
     state.extractSecs = Math.round((performance.now() - tx) / 1000);
-    state.results = {}; state.consolidated = null; renderDepts(); renderReport();
+    state.results = {}; state.replies = {}; state.selfJudge = null; state.statuses = {}; state.changed = false; state.consolidated = null; clearDraft(); renderDepts(); renderReport();
     renderSummary(); $("s2").classList.remove("off"); $("bConsult").disabled = false; setPhase(1);
     setStatus("st1", "重點已整理完成，請到步驟 2 確認。");
     $("s2").scrollIntoView({behavior: "smooth", block: "start"});
@@ -499,172 +753,245 @@ function renderTags() {
   });
 }
 
-/* ---------- 步驟 3：六部門會診 ---------- */
-const matchRules = d => d.rules.filter(r => r.tags.some(t => state.tags.has(t)) || r.tags.some(t => t.startsWith("（")));
-const sugLine = s => `${s.what}${s.to ? `（對象：${s.to}` : ""}${s.when ? `${s.to ? "；" : "（"}時點：${s.when}` : ""}${s.to || s.when ? "）" : ""}`;
-function sugHtml(s) {
-  return `<div class="sug"><div class="sug-w">${svg(ICON.chev, 16, 2.2)}<span>${esc(s.what)}</span></div>
-    <div class="chips"><span class="chip2">${svg(ICON.user, 14)}${esc(s.to || "對象待確認")}</span><span class="chip2">${svg(ICON.cal, 14)}${esc(s.when)}</span><span class="chip2 own">${esc(s.owner)}</span><span class="chip2">${esc(s.impact)} ${IMPACT[s.impact]}・暫判</span>${s.aiDraft ? `<span class="chip2 draft">AI 草擬</span>` : ""}</div></div>`;
+/* ---------- 步驟 3：五個會診單位同步會診 ---------- */
+// 2026-11-15：稽核與聯稽在會診時合為「稽核／聯稽」一個單位（一次 AI、一個燈號、仍最後回覆）；知識庫與 3D 群島仍分開。
+// 先讀 rules.json 的 consult_group（部門或規則層級皆可），沒有時用部門代碼 S、U 對應同一組。
+const unitName = k => UNITS.find(u => u.key === k)?.name || deptName(k);
+const matchRules = d => pool(d).filter(r => r.tags.some(t => state.tags.has(t)) || r.tags.some(t => t.startsWith("（")));
+const unitGeneral = u => matchRules(u).filter(r => catOf(r) === GEN);
+// 一般檢查清單：由程式依規則原文產生，與 AI 輸出無關（AI 沒回覆時照樣顯示）
+const STEP_ORDER = ["1 PR收件","2 標單確認","3 詢價","4 廠商報價","5 規格確認","6 報價分析","7 議價","8 議價說明"];
+function generalChecks(list = opUnits().flatMap(unitGeneral)) {
+  return STEP_ORDER.map(s => [s, list.filter(r => r.step === s)]).concat([["其他", list.filter(r => !STEP_ORDER.includes(r.step))]]).filter(([, a]) => a.length);
 }
+const genItems = list => generalChecks(list).map(([s, l]) => `<h4 class="gstep">${esc(s)}（${l.length}）</h4><ul class="glist">${l.map(r => `<li><b>${esc(r.id)}</b><span class="gdep">${esc(deptName(r.from))}</span>${esc(r.principle)}：${esc(r.question)}</li>`).join("")}</ul>`).join("");
+function generalHtml() {
+  if (!state.extracted) return "";
+  const n = opUnits().reduce((a, u) => a + unitGeneral(u).length, 0);
+  return `<details class="fold" id="gchk"><summary>${svg(ICON.clip, 18)}一般檢查清單：本案適用 ${n} 條<small>其他部門的一般檢查・依採購八步分組・直接取自規則原文，不經 AI・展開</small></summary>
+    ${genItems()}<p class="note-s">答案只有「已符合／待確認／不適用」，請${esc(proposer().name)}自行核對；各部門不會重述這些項目。</p></details>`;
+}
+// 送案前自我檢查：提案方自己的規則（同一套挑法：觸發標籤＋決定點），不給燈號、不呼叫 AI
+const selfList = () => matchRules(proposer());
+// 11/15 Evan（第 9 版實跑後）：自我檢查改四類——有疑點／資料未附／符合／不適用。
+// 畫面只列「有疑點」（先列 3 項、其餘收合）；「資料未附」只顯示數字、點開才看；符合、不適用不列。會診單保留全部。
+// AI 判「有疑點」卻沒附證據的，降為「資料未附」。AI 失敗時退回照標籤列出全部（未判斷）。
+const SV = {issue: "有疑點", miss: "資料未附", ok: "符合", na: "不適用", none: "未判斷"};
+function selfPrompt(list) {
+  const p = proposer();
+  return `你是遠東集團「${p.name}」的送案前自我檢查助理。${p.name}是這件採購案的提案方（模擬資料），送案前要對照上傳的檔案，逐項檢查自己的規則。
+目前階段「${$("stage").value}」，決定點「${curPoint() || "未定"}」。
+
+每一項只能判成以下四種之一，每項都附一句原因（30 字內）：
+- 有疑點：檔案裡看得出具體問題。必須引用工作表與列號，並說出問題是什麼（例如「加權係數尚未核定」「A 廠、B 廠超出預算卻未處理」「避震器價差 8 倍未追問」）。說不出具體問題、或找不到出處的，不要判有疑點。
+- 資料未附：檔案沒有寫到這一項，但看不出有問題（例如沒附工程圖面、維修回應時限、材質工況）。
+- 符合：檔案裡看得到這一項已經做到；有出處時寫出工作表與列號。
+- 不適用：規則跟本案類型不符（例如設備採購案遇到工程工數、工級的規則；沒有占比欄或含稅欄）。
+注意：四捨五入、單位或寫法不同（例如「1,650 萬」和「16,502,500」）不算矛盾，不要因此判有疑點。
+
+要檢查的項目（編號｜要問的問題）：
+${list.map(r => `${r.id}｜${r.question || r.principle}`).join("\n")}
+
+${caseBlock()}
+
+只回覆一個 JSON 物件：
+{"items":[{"id":"規則編號","verdict":"有疑點|資料未附|符合|不適用","reason":"一句原因","evidence":"工作表與列號或原文片段；沒有就空字串"}]}
+每個編號都要回一筆。${VENDOR_RULE}用臺灣繁體中文，不要寫「禁止」「退回」「不得」。`;
+}
+async function selfCheckRun() {
+  const list = selfList();
+  if (!list.length) { state.selfJudge = {items: {}}; return; }
+  state.selfJudge = {running: true, items: {}};
+  try {
+    if (!sample) throw {code: "not_granted"};
+    const out = fixVendor(await sample.json(selfPrompt(list), {modelTier: "default", cache: false}));
+    const got = new Map((Array.isArray(out?.items) ? out.items : []).map(o => [String(o?.id || "").trim(), o]));
+    if (!got.size) throw {code: "invalid_json"};
+    const items = {};
+    for (const r of list) {
+      const o = got.get(r.id), reason = String(o?.reason || "").trim(), evidence = String(o?.evidence || "").trim();
+      const v = String(o?.verdict || "").trim();
+      if (!o) items[r.id] = {v: "miss", reason: "AI 沒有判斷這一項，請自行確認", evidence: ""};
+      else if (v === "有疑點" && evidence) items[r.id] = {v: "issue", reason: reason || "檔案中有疑點", evidence};
+      else if (v === "有疑點") items[r.id] = {v: "miss", reason: `AI 判為有疑點但沒有附出處，改列資料未附${reason ? `（${reason}）` : ""}`, evidence: ""};
+      else if (v === "符合") items[r.id] = {v: "ok", reason: reason || "檔案已做到", evidence};
+      else if (v === "不適用") items[r.id] = {v: "na", reason: reason || "與本案類型不符", evidence};
+      else items[r.id] = {v: "miss", reason: reason || "檔案沒有寫到", evidence};
+    }
+    state.selfJudge = {items};
+  } catch (e) { state.selfJudge = {error: errCopy(e), items: {}}; }
+}
+// 每一項的判斷結果（沒有 AI 判斷時為「未判斷」）
+const selfVerdicts = () => selfList().map(r => ({r, ...(state.selfJudge?.items?.[r.id] || {v: "none", reason: "", evidence: ""})}));
+const selfJudged = () => { const j = state.selfJudge || {}; return !!j.items && !j.error && !j.running && selfVerdicts().some(x => x.v !== "none"); };
+const selfCount = v => selfVerdicts().filter(x => x.v === v).length;
+function selfHtml() {
+  const p = proposer(), list = selfVerdicts(), sim = $("entry").value !== "proc", j = state.selfJudge || {}, judged = selfJudged();
+  const issue = list.filter(x => x.v === "issue"), miss = list.filter(x => x.v === "miss");
+  const li = x => `<li data-v="${x.v}">${svg(ICON.selfcheck, 18)}<span><span class="sv${x.v === "issue" ? " need" : ""}">${SV[x.v]}</span>${esc(x.r.question || x.r.principle)} <small>${esc(x.r.id)}</small>${x.reason && x.v !== "none" ? `<span class="sreason">${esc(x.reason)}${x.evidence ? `（${esc(x.evidence)}）` : ""}</span>` : ""}</span></li>`;
+  const pics = p.members.map(k => `<img src="${OWNER_BADGE[k] || ""}" alt="島主 ${esc(OWNER_NAME[k])}">`).join("");
+  const title = judged ? `送案前自我檢查・${esc(p.name)}<span class="scnt">有疑點 ${issue.length} 項</span>` : `送案前自我檢查・${esc(p.name)}`;
+  const SHOW = 3;
+  const listHtml = arr => `<ul class="slist">${arr.slice(0, SHOW).map(li).join("")}</ul>${arr.length > SHOW ? `<details class="smore"><summary>展開其餘 ${arr.length - SHOW} 項</summary><ul class="slist">${arr.slice(SHOW).map(li).join("")}</ul></details>` : ""}`;
+  let body;
+  if (!list.length) body = `<p class="note-s">這個階段沒有需要自我檢查的規則</p>`;
+  else if (j.running) body = `<p class="note-s">AI 正在對照上傳檔案，逐項找出有疑點的地方…</p>`;
+  else if (judged) body = `${issue.length ? listHtml(issue) : `<p class="note-s">AI 對照檔案後，沒有看出具體疑點。</p>`}
+    ${miss.length ? `<details class="smiss"><summary>資料未附 ${miss.length} 項（檔案沒寫，不代表有問題；點開看）</summary><ul class="slist">${miss.map(li).join("")}</ul></details>` : ""}`;
+  else body = `${j.error ? `<p class="note-s">AI 沒有完成判斷（${esc(j.error)}），以下照觸發標籤列出項目，標為「未判斷」。</p>` : ""}${listHtml(list)}`;
+  const foot = judged ? `共 ${list.length} 項：有疑點 ${issue.length}、資料未附 ${miss.length}、符合 ${selfCount("ok")}、不適用 ${selfCount("na")}（符合、不適用不列出；完整判斷寫在下載的會診單）`
+    : `共 ${list.length} 項，依「${esc(curPoint() || "—")}」及之後的決定點挑出`;
+  return `<section class="selfchk" id="selfchk" aria-label="送案前自我檢查"><div class="shd"><span class="spics">${pics}</span><div><b>${title}</b><div class="note-s">提案方只收意見，自己的規則由 AI 對照檔案檢查，只列有疑點的項目，不給燈號</div></div></div>
+    ${body}<div class="scount">${foot}${sim ? "（示意）" : ""}</div></section>`;
+}
+const unitPics = u => u.members.map(k => `<div class="pic"><img src="${ISLAND[k] || ""}" alt="${META[k].island}插畫"><img class="ofig" src="${OWNER_IMG[k] || ""}" alt=""></div>`).join("");
+const unitWho = u => `<div class="who"><b>${esc(u.name)}</b><small>${u.members.map(k => `<span class="lm">${svg(ICON["lm_" + k], 16, 2)}${META[k].island}</span>`).join("")}${isLast(u) ? "<span class=\"lm\">・最後回覆</span>" : ""}</small>
+  <span class="owner">島主 ${u.members.map(k => `<span class="tagname">${esc(OWNER_NAME[k])}</span>`).join("")}</span></div>`;
+
+// 步驟 3 只顯示進度（精簡列）；完整意見在步驟 4 的部門卡片
 function renderDepts() {
-  $("depts").innerHTML = KB.depts.map(d => {
-    const m = META[d.key], r = state.results[d.key], n = state.extracted ? matchRules(d).length : 0;
-    const L = r?.light ? LIGHT[r.light] : null;
-    const pill = L ? `<span class="pill ${r.light}">${svg(L.d, 18, 2.4)}<b>${L.name}</b></span>`
-      : `<span class="pill wait">${state.running && !r ? "判斷中…" : "未回覆"}</span>`;
-    const body = !r ? `<p class="thinking">${state.running ? (d.key === "aud" ? "等其他部門回覆後再判斷…" : "依規則判斷中…") : "等待送件"}</p>`
-      : r.error ? `<p class="status err">${esc(r.error)}</p>`
-      : `<p>${esc(r.conclusion)}</p>${(r.suggestions || []).map(sugHtml).join("")}
-         ${r.evidence ? `<div class="ev">依據：${esc(r.evidence)}${r.rules?.length ? `（${esc(r.rules.join("、"))}）` : ""}</div>` : ""}`;
-    return `<article class="dept" style="--tint:${m.tint};--dc:${m.color}"><div class="hd"><div class="pic"><img src="${ISLAND[d.key] || ""}" alt="${m.island}插畫"></div>
-      <div class="who"><b>${esc(d.name)}</b><small>${m.island}${d.key === "aud" ? "・最後回覆" : ""}</small></div>${pill}</div>${body}
-      ${state.extracted ? `<div class="meter"><span>規則命中</span><span class="bar"><i style="width:${Math.round(n / d.rules.length * 100)}%"></i></span><span>${n}／${d.rules.length} 條</span></div>` : ""}</article>`;
+  const p = proposer();
+  const selfRow = `<div class="prow">${p.members.map(k => `<img src="${ISLAND[k] || ""}" alt="">`).join("")}<b>${esc(p.name)}</b><span class="pchip">${svg(ICON.selfcheck, 14)}提案方・不給燈號</span><span class="pc">${!state.extracted ? "只收其他部門意見" : state.selfJudge?.running ? `送案前自我檢查 ${selfList().length} 項・AI 判斷中…` : selfJudged() ? `送案前自我檢查：有疑點 ${selfCount("issue")}、資料未附 ${selfCount("miss")}（共 ${selfList().length} 項）` : `送案前自我檢查 ${selfList().length} 項`}</span></div>`;
+  $("depts").innerHTML = selfRow + opUnits().map(u => {
+    const r = state.results[u.key];
+    const st = r?.light ? stamp(r.light, LIGHT[r.light].name) : `<span class="pill wait">${r?.error ? "回覆失敗" : state.running ? (isLast(u) && !r ? "等其他部門回覆…" : "判斷中…") : "未回覆"}</span>`;
+    return `<div class="prow">${u.members.map(k => `<img src="${ISLAND[k] || ""}" alt="">`).join("")}<b>${esc(u.name)}</b>${st}<span class="pc">${esc(r?.light ? r.conclusion : r?.error || "")}</span>${state.extracted ? `<small>規則命中 ${matchRules(u).length}／${pool(u).length}</small>` : ""}</div>`;
   }).join("");
-  const done = KB.depts.filter(d => state.results[d.key]?.light);
-  const cnt = LIGHTS.map(l => `${l} ${done.filter(d => state.results[d.key].light === l).length}`).join("｜");
-  $("deptSum").innerHTML = `${svg(ICON.hub, 20)}<span>各部門意見全文（${done.length}／6 已回覆${done.length ? `：${cnt}` : ""}）</span><small>展開／收合</small>`;
+  const ops = opUnits(), done = ops.filter(u => state.results[u.key]?.light);
+  const cnt = LIGHTS.map(l => `${l} ${done.filter(u => state.results[u.key].light === l).length}`).join("｜");
+  $("deptSum").innerHTML = `${svg(ICON.hub, 20)}<span>會診進度（${done.length}／${ops.length} 已回覆${done.length ? `：${cnt}` : ""}）</span><small>展開／收合</small>`;
 }
 function caseBlock() {
   const x = state.extracted;
   const tags = [...state.tags].map(t => `${t}（${TAG_TYPE[t] === "risk" ? "風險" : "屬性"}；依據：${state.tagEvidence.get(t) || "使用者手動加入"}）`);
   return `案件重點（JSON）：${JSON.stringify({...x, tags: undefined})}\n觸發標籤：${tags.join("、") || "（無）"}\n\n補充說明：${$("memo").value || "（無）"}\n\n原始送件資料（節錄，含工作表與列號）：\n${state.files.filter(f => f.text).map(f => f.text).join("\n\n").slice(0, 24000)}`;
 }
-function budgetPromptLine(d) {
+function budgetPromptLine(u) {
   const mode = budgetMode();
   if (mode === "pre") return "本案在議價前，報價高於預算是常態：不要評論預算超支，也不要把超預算當作判斷或建議的依據。";
-  if (mode === "post") return d.key === "proc" ? "本案已在議價後：若報價仍高於預算，請以黃燈提醒處理預算（例如追加預算或再議價）。" : "預算是否超支由採購處提醒，本部門不需重複。";
+  if (mode === "post") return u.key === "proc" ? "本案已在議價後：若報價仍高於預算，請在結論中提醒處理預算（例如追加預算或再議價）。" : "預算是否超支由提案的採購處自行處理，本部門不需重複。";
   return "預算超支不在本次判斷範圍。";
 }
-function deptPrompt(d, others) {
-  const hit = new Set(matchRules(d).map(r => r.id));
-  const rules = d.rules.map(r => `${hit.has(r.id) ? "★" : "・"}${r.id}｜${r.principle}｜${r.question}｜適用：${r.situation}｜${r.level}${r.impact ? `｜影響：${r.impact}` : ""}${r.action ? `｜標準建議動作：${r.action.what}（對誰：${r.action.to}；時點：${r.action.when}）` : ""}`).join("\n");
-  return `你代表遠東集團「${d.name}」參加 KYS（Know Your Supplier）跨部門採購會診。依「${d.name}」自己的規則，獨立看這件案子（模擬資料），提出意見給採購處參考。
-各部門只提意見，是否採納、何時送出由採購處決定，所以用詞要客氣、具體，不要寫「禁止」「退回」「不得」。
-採購同仁時間有限：只講最重要的一件事，要能直接照做。
+function deptPrompt(u, others) {
+  const hit = new Set(matchRules(u).map(r => r.id)), mark = r => hit.has(r.id) ? "★" : "・";
+  const gen = pool(u).filter(r => catOf(r) === GEN), adv = pool(u).filter(r => catOf(r) === ADV);
+  const genText = gen.map(r => `${mark(r)}${r.id}｜${r.principle}`).join("\n") || "（無）";
+  const advText = adv.map(r => `${mark(r)}${r.id}｜${r.principle}｜${r.question}｜觸發條件：${r.trigger || "未填"}｜影響類型：${r.impact_type || "未填"}｜影響層級：${r.impact || "未填"}｜不處理的後果：${r.consequence || "未填"}${r.action ? `｜標準建議動作：${r.action.what}（對誰：${r.action.to}；時點：${r.action.when}）` : "｜標準建議動作：未填（本條不產生建議）"}`).join("\n") || "（目前沒有進一步建議規則）";
+  const joint = u.members.length > 1 ? `\n「${u.name}」在會診時是一個單位：由${u.members.map(deptName).join("與")}一起看下面兩邊的規則，只回一個燈號。` : "";
+  const pn = proposer().name, later = laterPoints();
+  return `你代表遠東集團「${u.name}」參加 KYS（Know Your Supplier）跨部門採購會診。依自己的規則，獨立看這件案子（模擬資料），提出意見給提案方「${pn}」參考。${joint}
+本案由「${pn}」提案，目前階段「${$("stage").value}」，決定點「${curPoint() || "未定"}」${later.length ? `；之後的${later.join("、")}也一併檢查` : ""}。下面的規則已依這些決定點挑出。
+各部門只提意見，是否採納、何時送出由${pn}決定，所以用詞要客氣、具體，不要寫「禁止」「退回」「不得」。
+${budgetPromptLine(u)}
 
-燈號定義（小組既定）：
-- 綠：無意見（沒有要補充的，或與本部門職掌無關）。綠燈只回一句結論，suggestions 給空陣列。
-- 黃：建議討論，或有資訊需要補充。最多 1 條建議。
-- 紅：強烈建議（事項較嚴重），請採購處優先處理。最多 2 條建議。
-${budgetPromptLine(d)}
-
-每條建議必須具體，固定包含：
-- what：做什麼（具體動作，含本案事實，例如「請丙廠提供原廠授權書，並改用公司帳戶收款」）
+提建議的條件（三項都要成立，否則 suggestions 給空陣列）：
+1. 下面「進一步建議規則」中某一條的觸發條件，在本案成立。
+2. 送件檔案裡找得到證據：寫出工作表與列號，或一小段原文。找不到證據就不要提。
+3. 建議內容以該規則的「標準建議動作」為底，只填入本案事實（哪家廠商、多少金額），不要自行創作，也不要提規則以外的建議。
+燈號由程式依規則的影響層級計算：有 L1＝紅（強烈建議）；最高 L2＝黃（建議討論）；沒有建議＝綠（無意見）。
+黃燈只用在「資料缺漏或待確認，而且會影響${pn}的決定」；不影響決定的小事不要提。紅燈最多 2 條、黃燈最多 1 條、綠燈 0 條。
+每條建議固定包含：
+- rule：依據的進一步建議規則編號（一條）
+- what：做什麼（標準建議動作＋本案事實）
 - to：對誰（哪家廠商、哪個單位）
-- when：時點，只能是「議價中」「決標前」「送簽前」「付款前」之一
+- when：時點，只能是「${WHEN.join("」「")}」之一
 - owner：歸屬，只能是「採購現在行動」「轉請其他部門處理」「僅供知悉」之一
-- impact：影響層級，L1＝影響決標或評選，L2＝議價或條件可處理，L3＝程序備忘
-- fact：這條建議針對的事實（15 字內，例如「丙廠以個人帳戶收款」）
-- rules：這條建議依據的規則編號
+- fact：這條建議針對的事實（15 字內）
+- evidence：檔案中的證據（工作表與列號或原文片段）
 不要寫空泛句，以下都是反例：「建議評估」「請注意」「宜留意」「加強控管」。
-規則若附「標準建議動作」，以它為底，只填入本案事實，不要自行創作。
 
-${d.name}的規則（★＝依觸發標籤比對命中，請優先檢查；其他條目若資料顯示成立也可引用）：
-${rules}
+規則（★＝依觸發標籤比對命中，請優先檢查）：
+
+一、一般檢查（例行查核，程式已另外列成清單給${pn}，你不要重述，也不要據此產生建議）：
+${genText}
+
+二、進一步建議規則（需要本部門專業判斷；本案事實符合觸發條件、且找得到證據時才提出）：
+${advText}
 
 ${caseBlock()}
 ${others ? `\n其他部門已回覆（供參考，仍須獨立判斷）：\n${others}\n` : ""}
 只回覆一個 JSON 物件：
-{"light":"綠|黃|紅","conclusion":"一句結論（40 字內）","suggestions":[{"what":"","to":"","when":"","owner":"","impact":"","fact":"","rules":["規則編號"]}],"evidence":"依據檔案中的哪個工作表、第幾列或哪項資料（30 字內；無則空字串）","rules":["引用的規則編號"]}
-用臺灣繁體中文。只根據資料判斷，資料不足就寫「待確認」，不要編造。`;
+{"light":"綠|黃|紅","conclusion":"一句結論（40 字內）","suggestions":[{"rule":"規則編號","what":"","to":"","when":"","owner":"","fact":"","evidence":""}],"evidence":"整體判斷依據（30 字內；無則空字串）","rules":["引用的規則編號"]}
+${VENDOR_RULE}用臺灣繁體中文。只根據資料判斷，資料不足就寫「待確認」，不要編造。`;
 }
-function normSug(s, light, d, i, rules) {
+// 整理一條建議；回傳 {sug} 或 {drop: 理由}。只採用「進一步建議規則被觸發＋有證據＋規則有標準建議動作」的建議。
+function normSug(s, u) {
   const o = typeof s === "string" ? {what: s} : (s || {});
-  const owner = OWNER.includes(o.owner) ? o.owner : (light === "紅" ? "採購現在行動" : "僅供知悉");
-  const own = (Array.isArray(o.rules) ? o.rules : []).map(String).filter(id => d.rules.some(r => r.id === id));
-  const usedAction = (own.length ? own : rules).some(id => d.rules.find(r => r.id === id)?.action);
-  return {id: `${d.key}-${i}`, dept: d.key, light, rules: own, what: String(o.what || "").trim(), to: String(o.to || "").trim(),
-    when: WHEN.includes(o.when) ? o.when : "時點待確認", owner, impact: ["L1", "L2", "L3"].includes(o.impact) ? o.impact : "L2",
-    fact: String(o.fact || "").trim(), aiDraft: !usedAction};
+  const what = String(o.what || "").trim(), evidence = String(o.evidence || "").trim();
+  const cited = [...new Set([...(o.rule ? [o.rule] : []), ...(Array.isArray(o.rules) ? o.rules : [])].map(String))];
+  const ok = cited.map(id => pool(u).find(r => r.id === id)).filter(Boolean);
+  const adv = ok.filter(r => catOf(r) === ADV);
+  const base = {what, rules: ok.map(r => r.id)};
+  if (!what) return {drop: "內容空白", ...base};
+  if (cited.length && !ok.length) {
+    const post = cited.some(id => u.rules.find(r => r.id === id && !eligible(r)));
+    return {drop: post ? "只引用履約後查核或停用的規則，不進會診" : "引用的規則編號不存在", what, rules: cited};
+  }
+  if (!cited.length) return {drop: "AI 自擬（沒有對應的進一步建議規則），不採用", ...base};
+  if (!adv.length) return {drop: "只引用一般檢查規則；一般檢查由清單呈現，不產生建議", ...base};
+  const top = [...adv].filter(r => r.action && r.impact).sort((a, b) => a.impact.localeCompare(b.impact))[0];
+  if (!top) return {drop: "規則沒有標準建議動作或影響層級，不產生建議", ...base};
+  if (!evidence) return {drop: "檔案中找不到證據", ...base};
+  if (VAGUE.test(what)) return {drop: "空泛句型（建議評估／請注意／宜留意／加強控管）", ...base};
+  return {sug: {dept: u.key, from: top.from, rules: adv.map(r => r.id), what, to: String(o.to || "").trim() || top.action.to,
+    when: WHEN.includes(o.when) ? o.when : WHEN.includes(top.action.when) ? top.action.when : "時點待確認",
+    owner: OWNER.includes(o.owner) ? o.owner : (top.impact === "L1" ? "採購現在行動" : "僅供知悉"), impact: top.impact,
+    impact_type: top.impact_type || "", consequence: top.consequence || "", std: top.action.what, evidence,
+    source: "規則標準動作", aiDraft: false, fact: String(o.fact || "").trim()}};
 }
-async function askDept(d, others) {
-  state.results[d.key] = null; renderDepts();
+// 燈號：沒有進一步建議＝綠，最高 L2＝黃，有 L1＝紅
+const lightOf = sugs => sugs.some(s => s.impact === "L1") ? "紅" : sugs.length ? "黃" : "綠";
+async function askDept(u, others) {
+  state.results[u.key] = null; renderDepts();
   try {
-    const out = await sample.json(deptPrompt(d, others), {modelTier: "default", cache: false});
-    const light = LIGHTS.includes(out?.light) ? out.light : null;
-    if (!light) { state.results[d.key] = {error: "回覆沒有有效燈號，請再送一次。"}; }
+    const out = fixVendor(await sample.json(deptPrompt(u, others), {modelTier: "default", cache: false}));
+    if (!out || typeof out !== "object" || !("conclusion" in out || "light" in out)) { state.results[u.key] = {error: "回覆格式不完整，請再送一次。"}; }
     else {
-      const rules = (out.rules || []).map(String);
-      const cap = light === "紅" ? 2 : light === "黃" ? 1 : 0;
-      const sugs = (Array.isArray(out.suggestions) ? out.suggestions : []).slice(0, cap).map((s, i) => normSug(s, light, d, i, rules)).filter(s => s.what);
-      state.results[d.key] = {light, conclusion: String(out.conclusion || ""), suggestions: sugs, evidence: String(out.evidence || ""), rules};
+      const aiLight = LIGHTS.includes(out.light) ? out.light : null;
+      const rules = (Array.isArray(out.rules) ? out.rules : []).map(String).filter(id => pool(u).some(r => r.id === id));
+      const filtered = [], kept = [];
+      for (const s of Array.isArray(out.suggestions) ? out.suggestions : []) {
+        const n = normSug(s, u);
+        if (n.sug) kept.push(n.sug); else filtered.push({what: n.what, rules: n.rules, reason: n.drop});
+      }
+      kept.sort((a, b) => a.impact.localeCompare(b.impact));
+      const light = lightOf(kept), cap = light === "紅" ? 2 : light === "黃" ? 1 : 0;
+      kept.slice(cap).forEach(s => filtered.push({what: s.what, rules: s.rules, reason: `超過上限（${LIGHT[light].name}最多 ${cap} 條）`}));
+      const sugs = kept.slice(0, cap).map((s, i) => ({...s, id: `${u.key}-${i}`, light}));
+      state.results[u.key] = {light, aiLight, conclusion: String(out.conclusion || ""), suggestions: sugs, filtered, evidence: String(out.evidence || ""), rules};
     }
-  } catch (e) { state.results[d.key] = {error: errCopy(e)}; }
+  } catch (e) { state.results[u.key] = {error: errCopy(e)}; }
   renderDepts(); renderReport();
 }
-function allSugs() { return KB.depts.flatMap(d => state.results[d.key]?.suggestions || []); }
-async function consolidate() {
-  const sugs = allSugs();
-  state.consolidateNote = "";
-  if (!sugs.length) { state.consolidated = []; return; }
-  const list = sugs.map(s => `${s.id}｜${deptName(s.dept)}｜${s.light}燈｜事實：${s.fact || "—"}｜建議：${s.what}｜對象：${s.to || "—"}｜${s.when}｜${s.owner}｜${s.impact}`).join("\n");
-  const prompt = `以下是六個部門對同一件採購案提出的建議，每行開頭是編號。請只做「合併與排序」，不要新增意見，也不要改寫建議內容。
-
-${list}
-
-工作：
-1. 把「針對同一件事實」的建議放在同一組（例如兩個部門都提到同一家廠商的同一個問題）。不同事實不要硬合併。
-2. 每組給一個 20 字內的標題，只描述事實，沿用原文用詞。
-3. 每個編號必須出現，而且只能出現一次。
-
-只回覆 JSON：{"groups":[{"ids":["編號"],"label":"標題"}]}`;
-  try {
-    const out = await sample.json(prompt, {modelTier: "quick", cache: false});
-    const byId = new Map(sugs.map(s => [s.id, s])), used = new Set(), groups = [];
-    for (const g of Array.isArray(out?.groups) ? out.groups : []) {
-      const ids = (Array.isArray(g?.ids) ? g.ids : []).map(String);
-      if (!ids.length) continue;
-      if (ids.some(id => !byId.has(id) || used.has(id))) throw {code: "invalid_groups"};
-      ids.forEach(id => used.add(id));
-      groups.push({members: ids.map(id => byId.get(id)), label: String(g.label || "").trim()});
-    }
-    if (!groups.length) throw {code: "invalid_groups"};
-    sugs.filter(s => !used.has(s.id)).forEach(s => groups.push({members: [s], label: s.fact}));
-    state.consolidated = groups.map(buildItem);
-  } catch (e) {
-    state.consolidated = null;
-    state.consolidateNote = "彙整暫時無法使用，以下改依各部門原始意見逐條列出（未合併）。";
-  }
-}
-const RANK = {紅: 0, 黃: 1, 綠: 2};
-function buildItem(g) {
-  const m = g.members;
-  const light = m.map(s => s.light).sort((a, b) => RANK[a] - RANK[b])[0];
-  // 影響層級只取各部門原始判斷中最高者，不採用彙整呼叫自行給的層級（彙整不得改變實質內容）
-  const impact = m.map(s => s.impact).sort()[0];
-  const depts = [...new Set(m.map(s => s.dept))];
-  return {key: m.map(s => s.id).join("+"), label: g.label || m[0].fact || m[0].what, members: m, light, impact,
-    owner: m.some(s => s.owner === "採購現在行動") ? "採購現在行動" : m.some(s => s.owner === "轉請其他部門處理") ? "轉請其他部門處理" : "僅供知悉",
-    depts, rules: [...new Set(m.flatMap(s => s.rules?.length ? s.rules : (state.results[s.dept]?.rules || [])))]};
-}
-function sortedItems() {
-  const items = state.consolidated || allSugs().map(s => buildItem({members: [s], label: s.fact}));
-  return [...items].sort((a, b) => a.impact.localeCompare(b.impact) || RANK[a.light] - RANK[b.light] || b.depts.length - a.depts.length);
-}
-function layers() {
-  const items = sortedItems();
-  const need = items.filter(i => i.owner === "採購現在行動" && i.impact !== "L3").slice(0, 3);
-  const needKeys = new Set(need.map(i => i.key));
-  return {need, fyi: items.filter(i => !needKeys.has(i.key))};
+function allSugs() { return opUnits().flatMap(u => state.results[u.key]?.suggestions || []); }
+// 這個決定點沒有挑到任何規則的單位：不呼叫 AI，直接給綠燈
+function noRuleResult() { return {light: "綠", aiLight: null, conclusion: "無意見・這個決定點沒有對應規則", suggestions: [], filtered: [], evidence: "", rules: [], noRules: true}; }
+async function runUnit(u, others) {
+  if (!pool(u).length) { state.results[u.key] = noRuleResult(); renderDepts(); renderReport(); return; }
+  await askDept(u, others);
 }
 async function consult() {
   if (state.running) return;
   if (!state.tags.size) setStatus("st2", "目前沒有觸發標籤，只會比對所有案件適用的規則。");
   $("bConsult").disabled = true; $("bAgain").disabled = true; state.running = true;
-  state.results = {}; state.statuses = {}; state.consolidated = null; state.consolidateNote = ""; state.seconds = null;
+  OPEN_ROWS.clear();
+  state.results = {}; state.statuses = {}; state.replies = {}; state.selfJudge = null; state.seconds = null; state.changed = false; clearDraft();
   const t0 = performance.now();
   $("s3").classList.remove("off"); $("deptBox").open = true; setPhase(2); renderDepts(); renderReport();
   $("s3").scrollIntoView({behavior: "smooth", block: "start"});
-  setStatus("st2", "五個部門同步判斷中，稽核處最後回覆，再整理成首屏，約需 1～3 分鐘…");
-  const first = KB.depts.filter(d => d.key !== "aud");
-  await Promise.all(first.map(d => askDept(d)));
-  const others = first.map(d => { const r = state.results[d.key]; return r?.light ? `${d.name}：${LIGHT[r.light].name}｜${r.conclusion}` : `${d.name}：未回覆`; }).join("\n");
-  await askDept(KB.depts.find(d => d.key === "aud"), others);
-  if (KB.depts.every(d => state.results[d.key]?.light)) await consolidate();
+  const ops = opUnits();
+  setStatus("st2", `其他 ${ops.length} 個單位同步判斷中${ops.some(isLast) ? "，稽核／聯稽最後回覆" : ""}，約需 1～3 分鐘…`);
+  const first = ops.filter(u => !isLast(u)), last = ops.filter(isLast);
+  const selfP = selfCheckRun().then(() => { renderDepts(); renderReport(); });
+  await Promise.all(first.map(u => runUnit(u)));
+  const others = first.map(u => { const r = state.results[u.key]; return r?.light ? `${u.name}：${LIGHT[r.light].name}｜${r.conclusion}` : `${u.name}：未回覆`; }).join("\n");
+  for (const u of last) await runUnit(u, others);
+  await selfP;
   state.running = false;
   state.seconds = Math.round((performance.now() - t0) / 1000);
-  if (KB.depts.every(d => state.results[d.key]?.light)) state.history.push({at: new Date().toLocaleTimeString("zh-TW", {hour: "2-digit", minute: "2-digit"}), secs: timeText(), lights: Object.fromEntries(KB.depts.map(d => [d.key, state.results[d.key].light]))});
-  $("deptBox").open = !!state.consolidateNote;
+  if (ops.every(u => state.results[u.key]?.light)) state.history.push({at: new Date().toLocaleTimeString("zh-TW", {hour: "2-digit", minute: "2-digit"}), secs: timeText(), lights: Object.fromEntries(ops.map(u => [u.key, state.results[u.key].light]))});
+  saveDraft();
+  $("deptBox").open = false;
   renderDepts(); renderReport();
   $("bConsult").disabled = false; $("bAgain").disabled = false;
   setPhase(3); setStatus("st2", "會診完成，結果見步驟 4。");
@@ -673,117 +1000,200 @@ async function consult() {
 $("bConsult").onclick = consult;
 $("bAgain").onclick = () => { $("s2").scrollIntoView({behavior: "smooth", block: "start"}); setStatus("st2", "可以修改補充說明或觸發標籤，再按「送進經緯廣場」。"); };
 
-/* ---------- 步驟 4：會診結果（採購首屏） ---------- */
-// 計時：送出（請 AI 整理重點）到首屏出現，不含使用者確認標籤的時間
+/* ---------- 步驟 4：會診結果（五張部門卡片，紅→黃→綠） ---------- */
+// 計時：送出（請 AI 整理重點）到結果出現，不含使用者確認標籤的時間
 function timeText() {
   if (state.seconds == null) return "";
   const x = state.extractSecs;
   return x != null ? `整理重點 ${x} 秒＋會診 ${state.seconds} 秒＝合計 ${x + state.seconds} 秒` : `會診 ${state.seconds} 秒`;
 }
-const rows = () => KB.depts.map(d => ({d, r: state.results[d.key], n: state.extracted ? matchRules(d).length : 0}));
-function itemHtml(it, idx, big) {
-  const st = state.statuses[it.key] || {};
-  return `<article class="item ${big ? "big" : ""}">
-    <div class="ihd">${big ? `<span class="no">${idx + 1}</span>` : ""}<span class="pill ${it.light}">${svg(LIGHT[it.light].d, 16, 2.4)}${LIGHT[it.light].name}</span><b>${esc(it.label)}</b></div>
-    <div class="imeta">提出：${esc(it.depts.map(deptName).join("、"))}｜規則：${esc(it.rules.join("、") || "—")}｜${esc(it.impact)} ${IMPACT[it.impact]}（暫判）｜歸屬：${esc(it.owner)}</div>
-    ${it.members.map(s => `<div class="mline">${svg(ICON.chev, 16, 2.2)}<span><b>建議：</b>${esc(s.what)}<small>對象：${esc(s.to || "待確認")}｜時點：${esc(s.when)}｜${esc(deptName(s.dept))}${s.aiDraft ? "｜AI 草擬" : ""}</small></span></div>`).join("")}
-    <div class="dec"><label class="f" for="st-${esc(it.key)}">處理狀態<select id="st-${esc(it.key)}" data-k="${esc(it.key)}">${STATUS.map(o => `<option${(st.s || "待處理") === o ? " selected" : ""}>${o}</option>`).join("")}</select></label>
-      <input type="text" data-k="${esc(it.key)}" placeholder="不適用的理由（建議填寫）" aria-label="不適用的理由" value="${esc(st.reason || "")}"${st.s === "不適用" ? "" : " hidden"}></div>
-  </article>`;
+const RANK = {紅: 0, 黃: 1, 綠: 2};
+const sortedUnits = () => opUnits().map((u, i) => ({u, i, r: state.results[u.key]})).sort((a, b) => (RANK[a.r?.light] ?? 3) - (RANK[b.r?.light] ?? 3) || a.i - b.i).map(x => x.u);
+function sugCard(s) {
+  const st = state.statuses[s.id] || {};
+  return `<div class="sug"><div class="sug-w">${svg(ICON.chev, 16, 2.2)}<span><b>建議：</b>${esc(s.what)}</span></div>
+    <div class="chips"><span class="chip2">${svg(ICON.user, 14)}${esc(s.to || "對象待確認")}</span><span class="chip2">${svg(ICON.cal, 14)}${esc(s.when)}</span><span class="chip2 own">${esc(s.owner)}</span><span class="chip2">${esc(s.impact)} ${IMPACT[s.impact]}</span><span class="chip2">依據規則 ${esc(s.rules.join("、"))}</span></div>
+    <div class="ev">檔案證據：${esc(s.evidence)}</div>
+    ${s.consequence ? `<div class="ev">不處理的後果：${esc(s.consequence)}</div>` : ""}
+    <div class="dec"><label class="f" for="st-${esc(s.id)}">處理狀態<select id="st-${esc(s.id)}" data-k="${esc(s.id)}">${STATUS.map(o => `<option${(st.s || "待處理") === o ? " selected" : ""}>${o}</option>`).join("")}</select></label>
+      <input type="text" data-k="${esc(s.id)}" placeholder="不適用的理由（建議填寫）" aria-label="不適用的理由" value="${esc(st.reason || "")}"${st.s === "不適用" ? "" : " hidden"}></div></div>`;
 }
+function unitCard(u) {
+  const r = state.results[u.key], gen = unitGeneral(u);
+  const head = `<div class="hd"><div class="pics">${unitPics(u)}</div>${unitWho(u)}${r?.light ? stamp(r.light, LIGHT[r.light].name, "big") : `<span class="pill wait">${r?.error ? "回覆失敗" : "未回覆"}</span>`}</div>`;
+  const body = !r ? "" : r.error ? `<p class="status err">${esc(r.error)}</p>`
+    : `<p>${esc(r.conclusion)}</p>
+      ${r.light === "綠" ? `<details class="fold gok"><summary><span class="rauto">${svg(ICON.confirm, 18)}<span><b>依規則已確認 ${gen.length} 項</b>・自動，不需操作</span></span><small>展開看是哪幾項</small></summary>${gen.length ? genItems(gen) : `<p class="note-s">${r.noRules ? "這個決定點沒有對應本部門的規則。" : "本案沒有命中本部門的一般檢查。"}</p>`}</details>`
+        : r.suggestions.map(sugCard).join("")}
+      ${r.evidence ? `<div class="ev">判斷依據：${esc(r.evidence)}${r.rules?.length ? `（${esc(r.rules.join("、"))}）` : ""}</div>` : ""}
+      ${r.aiLight && r.aiLight !== r.light ? `<div class="ev">燈號依建議的規則影響層級計算；AI 原本判為「${esc(LIGHT[r.aiLight].name)}」</div>` : ""}
+      ${r.filtered?.length ? `<details class="filt"><summary>未採用的建議 ${r.filtered.length} 條</summary>${r.filtered.map(f => `<div class="ev">${esc(f.what || "（空白）")}：${esc(f.reason)}</div>`).join("")}</details>` : ""}
+      ${replyHtml(u)}`;
+  return `<article class="dept" id="card-${u.key}">${head}${body}</article>`;
+}
+/* ---------- 輕量回覆：只有黃燈、紅燈卡片；期中由 Evan 代各部門操作 ---------- */
+const needsReply = u => ["黃", "紅"].includes(state.results[u.key]?.light);
+const replyByKey = u => { const b = state.replies[u.key]?.by; return u.members.includes(b) ? b : u.members[0]; };
+const proxyText = k => k === "proc" ? "" : "・由 Evan 代為操作";
+const R_NAME = {ok: "已確認", talk: "需討論"};
+function replyStatusHtml(u) {
+  const rp = state.replies[u.key];
+  if (!rp?.s) return `${svg(ICON.wait, 16)}尚未回覆`;
+  const k = replyByKey(u);
+  return `${svg(rp.s === "ok" ? ICON.confirm : ICON.discuss, 16)}<span><b>${esc(OWNER_NAME[k])}</b> ${R_NAME[rp.s]}・${esc(rp.at)}${proxyText(k)}${rp.note ? `・備註：${esc(rp.note)}` : ""}</span>`;
+}
+function replyHtml(u) {
+  if (!needsReply(u)) return "";
+  const rp = state.replies[u.key] || {}, by = replyByKey(u);
+  const btn = (s, ic) => `<button type="button" class="rbtn" data-r="${u.key}" data-s="${s}" aria-pressed="${rp.s === s}">${svg(ICON[ic], 18)}${R_NAME[s]}</button>`;
+  const pick = u.members.length > 1 ? `<label class="fb">回覆人<select data-rby="${u.key}">${u.members.map(k => `<option value="${k}"${k === by ? " selected" : ""}>${esc(OWNER_NAME[k])}</option>`).join("")}</select></label>` : "";
+  return `<div class="reply"><div class="rlab">部門回覆</div><div class="rrow">${btn("ok", "confirm")}${btn("talk", "discuss")}${pick}</div>
+    <input type="text" data-rn="${u.key}" maxlength="60" placeholder="一行備註（選填，最多 60 字）" aria-label="${esc(u.name)}回覆備註" value="${esc(rp.note || "")}">
+    <div class="rst" data-rst="${u.key}" aria-live="polite">${replyStatusHtml(u)}</div></div>`;
+}
+function replyCounts() {
+  const us = opUnits().filter(u => state.results[u.key]?.light), need = us.filter(needsReply);
+  const ok = need.filter(u => state.replies[u.key]?.s === "ok").length, talk = need.filter(u => state.replies[u.key]?.s === "talk").length;
+  return {need: need.length, ok, talk, wait: need.length - ok - talk, green: us.length - need.length};
+}
+function progHtml() {
+  const c = replyCounts(), pct = c.need ? Math.round((c.ok + c.talk) / c.need * 100) : 100;
+  return `<div class="rprog" id="rprog"><span>需回覆 ${c.need} 張：已確認 ${c.ok}・需討論 ${c.talk}・尚未回覆 ${c.wait}｜綠燈 ${c.green} 張依規則已確認</span><span class="pbar" role="progressbar" aria-label="部門回覆進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span></div>`;
+}
+const replySummaryText = () => { const c = replyCounts(); return `需回覆 ${c.need} 張，已確認 ${c.ok}、需討論 ${c.talk}、尚未回覆 ${c.wait}；綠燈 ${c.green} 張依規則已確認（期中由 Evan 代各部門操作）`; };
+function refreshReplies() {
+  $("report").querySelectorAll(".rbtn").forEach(b => b.setAttribute("aria-pressed", String(state.replies[b.dataset.r]?.s === b.dataset.s)));
+  $("report").querySelectorAll("[data-rst]").forEach(el => { const u = UNITS.find(x => x.key === el.dataset.rst); if (u) el.innerHTML = replyStatusHtml(u); });
+  $("report").querySelectorAll("[data-osm]").forEach(el => { const u = UNITS.find(x => x.key === el.dataset.osm); if (u) el.textContent = osmText(u); });
+  const pr = $("rprog"); if (pr) pr.outerHTML = progHtml();
+  saveDraft();
+}
+function bindReplies() {
+  const R = $("report");
+  R.querySelectorAll(".rbtn").forEach(b => b.onclick = () => {
+    const k = b.dataset.r, cur = state.replies[k] || {}, u = UNITS.find(x => x.key === k);
+    const by = R.querySelector(`select[data-rby="${k}"]`)?.value || replyByKey(u);
+    state.replies[k] = cur.s === b.dataset.s ? {...cur, s: null, at: "", by} : {...cur, s: b.dataset.s, at: nowText(), by};
+    refreshReplies();
+  });
+  R.querySelectorAll("select[data-rby]").forEach(s => s.onchange = () => { const k = s.dataset.rby; state.replies[k] = {...(state.replies[k] || {s: null, at: ""}), by: s.value}; refreshReplies(); });
+  R.querySelectorAll("input[data-rn]").forEach(inp => inp.onchange = () => { const k = inp.dataset.rn; state.replies[k] = {...(state.replies[k] || {s: null, at: "", by: replyByKey(UNITS.find(x => x.key === k))}), note: inp.value.slice(0, 60)}; refreshReplies(); });
+}
+const OPEN_ROWS = new Set();   // 結論總覽中目前展開的行（重畫時保留）
+const osmText = u => { const rp = state.replies[u.key]; return `規則命中 ${matchRules(u).length}／${pool(u).length}${needsReply(u) ? `・${rp?.s ? R_NAME[rp.s] : "尚未回覆"}` : ""}`; };
 function renderReport() {
-  const all = rows(), done = all.filter(x => x.r?.light), ready = done.length === all.length && !state.running;
+  const ops = opUnits(), done = ops.filter(u => state.results[u.key]?.light), ready = done.length === ops.length && !state.running;
   $("bCsv").disabled = $("bMd").disabled = !ready;
-  if (!state.extracted || !Object.keys(state.results).length) { $("s4").classList.add("off"); $("report").innerHTML = `<p class="note-s">六個部門回覆並整理完成後，這裡會出現首屏：一句話結論、需你處理的事項（最多 3 項），其餘收合。</p>`; return; }
+  if (!state.extracted || !Object.keys(state.results).length) { $("s4").classList.add("off"); $("report").innerHTML = `<p class="note-s">${state.changed ? "入口或階段已變更，請重新會診。" : "各部門回覆後，這裡會出現結論總覽：每個單位一行，點開看細節。"}</p>`; return; }
   $("s4").classList.remove("off");
-  const cnt = l => done.filter(x => x.r.light === l).length;
-  const stats = `<div class="stats" role="img" aria-label="燈號：強烈建議 ${cnt("紅")}、建議討論 ${cnt("黃")}、無意見 ${cnt("綠")}">${["紅", "黃", "綠"].map(l => `<span class="pill ${l}">${svg(LIGHT[l].d, 16, 2.4)}${l} ${cnt(l)}</span>`).join("")}</div>`;
-  if (!ready) {
-    $("report").innerHTML = `<div class="verdict note">${svg(ICON.hub, 40)}<div class="txt"><div class="big">已回覆 ${done.length}／6 個部門</div><div>${state.running ? "其餘部門判斷中，完成後會整理成首屏。" : "有部門回覆失敗，可按「補充後再送一次會診」重送。"}</div></div>${stats}</div>`;
+  if (state.running) {
+    $("report").innerHTML = `<div style="display:flex;flex-direction:column;gap:18px"><div class="verdict note">${svg(ICON.hub, 40)}<div class="txt"><div class="big">已回覆 ${done.length}／${ops.length} 個部門</div><div>其餘部門判斷中，完成後依燈號排序列出。</div></div></div>${selfHtml()}${generalHtml()}</div>`;
     return;
   }
-  const {need, fyi} = layers(), bf = budgetFacts();
-  const red = cnt("紅"), yel = cnt("黃");
-  const head = need.length ? `${red ? `${red} 個部門強烈建議先處理；` : yel ? `${yel} 個部門建議討論；` : ""}以下 ${need.length} 項需你處理，是否採納由採購處決定`
-    : red || yel ? "沒有需要你立即處理的項目，其餘意見僅供知悉" : "六個部門都沒有意見，可以送報價分析";
-  const greens = all.filter(x => x.r.light === "綠").map(x => x.d.name);
-  $("report").innerHTML = `<div style="display:flex;flex-direction:column;gap:18px">
-    <div class="layer1 ${red ? "note" : yel ? "note" : "calm"}">
-      <div class="case">${esc(state.extracted.title || "案件")}｜階段：${esc($("stage").value)}${MODE_NAME[budgetMode()] ? `（${MODE_NAME[budgetMode()]}）` : ""}</div>
-      <div class="big">${esc(head)}</div>
-      ${stats}
-      ${bf ? `<div class="bline">${svg(ICON.coin, 18)}<b>${esc(bf.label || "預算")}</b><span>${esc(bf.text)}</span>${bf.mode === "pre" ? "<small>不計入燈號</small>" : ""}</div>` : ""}
-      ${state.seconds != null ? `<small class="timer">本次耗時：${timeText()}（不含你確認標籤的時間）</small>` : ""}
-    </div>
-    ${state.consolidateNote ? `<p class="status err">${esc(state.consolidateNote)}</p>` : ""}
-    <h3>需你處理（${need.length}）</h3>
-    ${need.length ? `<div class="items">${need.map((it, i) => itemHtml(it, i, true)).join("")}</div>` : `<p class="note-s">沒有需要採購處立即行動的事項。</p>`}
-    <details class="fold"><summary>${svg(ICON.chev, 18, 2.2)}僅供知悉（${fyi.length}）${greens.length ? `・無意見：${esc(greens.join("、"))}` : ""}</summary>
-      <div class="items">${fyi.map((it, i) => itemHtml(it, i, false)).join("") || `<p class="note-s">沒有其他意見。</p>`}</div></details>
-    <button type="button" class="linkbtn" id="bFull">${svg(ICON.hub, 18)}看各部門意見全文</button>
+  const bf = budgetFacts(), order = sortedUnits(), p = proposer();
+  // Evan 11/15：先看結論、再展開細節。結論總覽＝每個單位一行（燈號、一句結論、規則命中數），點開才看詳細卡片；提案方那一行點開是自我檢查
+  const row = (key, cls, sum, body) => `<details class="orow${cls}" data-k="${key}"${OPEN_ROWS.has(key) ? " open" : ""}><summary>${sum}<span class="ochev" aria-hidden="true">${svg(ICON.chev, 16, 2.2)}</span></summary><div class="obody">${body}</div></details>`;
+  const imgs = u => `<span class="oimgs">${u.members.map(k => `<img src="${ISLAND[k] || ""}" alt="">`).join("")}</span>`;
+  const sv = selfVerdicts(), j = state.selfJudge || {}, judged = selfJudged();
+  const selfSum = `${imgs(p)}<b class="on">${esc(p.name)}</b><span class="pchip">${svg(ICON.selfcheck, 14)}提案方・不給燈號</span><span class="oc">${judged ? `送案前自我檢查：有疑點 ${selfCount("issue")} 項・資料未附 ${selfCount("miss")} 項` : `送案前自我檢查 ${sv.length} 項${j.error ? "（AI 未判斷）" : ""}`}</span><small>自有規則 ${sv.length} 項</small>`;
+  const unitSum = u => { const r = state.results[u.key], rp = state.replies[u.key];
+    return `${imgs(u)}<b class="on">${esc(u.name)}</b>${r?.light ? stamp(r.light, LIGHT[r.light].name) : `<span class="pill wait">${r?.error ? "回覆失敗" : "未回覆"}</span>`}<span class="oc">${esc(r?.light ? r.conclusion : r?.error || "")}</span><small data-osm="${u.key}">${osmText(u)}</small>`; };
+  $("report").innerHTML = `<div style="display:flex;flex-direction:column;gap:16px">
+    <div class="ovhd"><h3>結論總覽</h3><span class="note-s">每個單位一行；點一下展開建議、證據與回覆按鈕</span><button type="button" id="bOpenAll" class="linkbtn">${OPEN_ROWS.size ? "全部收合" : "全部展開"}</button></div>
+    <div class="overview" id="overview">${row("self", " self", selfSum, selfHtml())}${order.map(u => row(u.key, "", unitSum(u), unitCard(u))).join("")}</div>
+    ${progHtml()}
+    <div class="simnote">期中模擬：由 <b>Evan</b> 代各部門回覆。回覆會暫存在這台電腦的瀏覽器當草稿，正式紀錄以下載的會診單為準。</div>
+    <div class="meta">${esc(state.extracted.title || "案件")}｜提案方：${esc(p.name)}｜階段：${esc($("stage").value)}（決定點：${esc(curPoint() || "—")}）${MODE_NAME[budgetMode()] ? `（${MODE_NAME[budgetMode()]}）` : ""}${state.seconds != null ? `｜本次耗時：${timeText()}` : ""}｜各部門意見供${esc(p.name)}參考，是否採納由${esc(p.name)}決定</div>
+    ${bf ? `<div class="bline">${svg(ICON.coin, 18)}<b>${esc(bf.label || "預算")}</b><span>${esc(bf.text)}</span>${bf.mode === "pre" ? "<small>不計入燈號</small>" : ""}</div>` : ""}
+    ${!ready ? `<p class="status err">有部門回覆失敗，可按「補充後再送一次會診」重送。</p>` : ""}
+    ${generalHtml()}
     <p class="note-s" id="decHint" aria-live="polite"></p>
     ${historyHtml()}</div>`;
-  $("bFull").onclick = () => { $("deptBox").open = true; $("deptBox").scrollIntoView({behavior: "smooth", block: "start"}); };
+  $("report").querySelectorAll("details.orow").forEach(d => d.ontoggle = () => { d.open ? OPEN_ROWS.add(d.dataset.k) : OPEN_ROWS.delete(d.dataset.k); $("bOpenAll").textContent = OPEN_ROWS.size ? "全部收合" : "全部展開"; });
+  $("bOpenAll").onclick = () => { const open = !OPEN_ROWS.size; $("report").querySelectorAll("details.orow").forEach(d => { d.open = open; }); };
+  bindReplies();
   $("report").querySelectorAll(".dec select").forEach(s => s.onchange = () => {
     const k = s.dataset.k; state.statuses[k] = {...(state.statuses[k] || {}), s: s.value};
-    s.closest(".dec").querySelector("input").hidden = s.value !== "不適用"; decHint(); });
+    s.closest(".dec").querySelector("input").hidden = s.value !== "不適用"; decHint(); saveDraft(); });
   $("report").querySelectorAll(".dec input").forEach(inp => inp.oninput = () => {
-    const k = inp.dataset.k; state.statuses[k] = {...(state.statuses[k] || {}), reason: inp.value}; decHint(); });
+    const k = inp.dataset.k; state.statuses[k] = {...(state.statuses[k] || {}), reason: inp.value}; decHint(); saveDraft(); });
   decHint();
 }
 function decHint() {
   const el = $("decHint"); if (!el) return;
-  const items = sortedItems();
-  const doneN = items.filter(i => ["已處理", "不適用"].includes(state.statuses[i.key]?.s)).length;
-  const noReason = items.filter(i => i.light === "紅" && state.statuses[i.key]?.s === "不適用" && !(state.statuses[i.key]?.reason || "").trim()).length;
+  const items = allSugs();
+  const doneN = items.filter(i => ["已處理", "不適用"].includes(state.statuses[i.id]?.s)).length;
+  const noReason = items.filter(i => i.light === "紅" && state.statuses[i.id]?.s === "不適用" && !(state.statuses[i.id]?.reason || "").trim()).length;
   el.textContent = items.length ? `已處理或標為不適用 ${doneN}／${items.length} 項。` + (noReason ? `有 ${noReason} 項強烈建議標為不適用但還沒填理由，建議補上，日後查核時有紀錄可循。` : "處理狀態與理由會一併寫進下載的會診單。") : "";
 }
 function historyHtml() {
-  const h = state.history; if (!h.length) return "";
-  const same = KB.depts.filter(d => h.every(r => r.lights[d.key] === h[0].lights[d.key])).length;
-  return `<details class="fold"><summary>${svg(ICON.chev, 18, 2.2)}歷次會診紀錄（${h.length} 次${h.length > 1 ? `；${same}／6 個部門每次燈號相同` : ""}）</summary>
-  <div style="overflow-x:auto"><table class="hist"><thead><tr><th>次數</th><th>耗時</th>${KB.depts.map(d => `<th>${esc(d.name)}</th>`).join("")}</tr></thead><tbody>
-  ${h.map((r, i) => `<tr><td>第 ${i + 1} 次・${esc(r.at)}</td><td>${esc(r.secs)}</td>${KB.depts.map(d => `<td><span class="pill ${r.lights[d.key]}">${svg(LIGHT[r.lights[d.key]].d, 14, 2.4)}${LIGHT[r.lights[d.key]].name}</span></td>`).join("")}</tr>`).join("")}
+  const h = state.history, ops = opUnits(); if (!h.length) return "";
+  const same = ops.filter(u => h.every(r => r.lights[u.key] === h[0].lights[u.key])).length;
+  return `<details class="fold"><summary>${svg(ICON.chev, 18, 2.2)}歷次會診紀錄（${h.length} 次${h.length > 1 ? `；${same}／${ops.length} 個部門每次燈號相同` : ""}）</summary>
+  <div style="overflow-x:auto"><table class="hist"><thead><tr><th>次數</th><th>耗時</th>${ops.map(u => `<th>${esc(u.name)}</th>`).join("")}</tr></thead><tbody>
+  ${h.map((r, i) => `<tr><td>第 ${i + 1} 次・${esc(r.at)}</td><td>${esc(r.secs)}</td>${ops.map(u => `<td>${r.lights[u.key] ? stamp(r.lights[u.key], LIGHT[r.lights[u.key]].name) : "—"}</td>`).join("")}</tr>`).join("")}
   </tbody></table></div>
-  <p class="note-s">${h.length < 2 ? "只跑過 1 次。按「補充後再送一次會診」重跑，可比較燈號是否一致。" : `跑了 ${h.length} 次：${same}／6 個部門每次燈號相同。`}</p></details>`;
+  <p class="note-s">${h.length < 2 ? "只跑過 1 次。按「補充後再送一次會診」重跑，可比較燈號是否一致。" : `跑了 ${h.length} 次：${same}／${ops.length} 個部門每次燈號相同。`}</p></details>`;
 }
-function exportItems() {
-  const {need, fyi} = layers();
-  return [...need.map(i => ["需你處理", i]), ...fyi.map(i => ["僅供知悉", i])];
-}
+const stText = s => `${state.statuses[s.id]?.s || "待處理"}${state.statuses[s.id]?.s === "不適用" ? `（理由：${state.statuses[s.id]?.reason || "未填"}）` : ""}`;
 function reportCsv() {
   const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
-  const x = state.extracted, bf = budgetFacts();
-  const head = [["遠東經緯島 會診單（模擬資料）"], ["案件", x.title], ["入口", deptName($("entry").value), $("stage").value], ["觸發標籤", [...state.tags].map(t => `${t}（${state.tagEvidence.get(t) || "使用者手動加入"}）`).join("、")],
-    ...(bf ? [[bf.label || "預算", bf.text]] : []), ["耗時", timeText()], ["說明", "各部門意見供採購處參考，是否採納由採購處決定"], ...(state.consolidateNote ? [["備註", state.consolidateNote]] : [])];
-  const items = [[], ["首屏事項（強烈建議在前）"], ["分層", "順序", "燈號", "事項", "建議（做什麼／對象／時點／部門）", "提出部門", "規則編號", "歸屬", "影響層級", "採購處處理狀態", "不適用理由"],
-    ...exportItems().map(([layer, i], n) => [layer, n + 1, LIGHT[i.light].name, i.label, i.members.map(s => `${s.what}／${s.to || "待確認"}／${s.when}／${deptName(s.dept)}`).join("；"),
-      i.depts.map(deptName).join("、"), i.rules.join("、"), i.owner, `${i.impact}（暫判）`, state.statuses[i.key]?.s || "待處理", state.statuses[i.key]?.s === "不適用" ? (state.statuses[i.key]?.reason || "（未填）") : ""])];
-  const full = [[], ["各部門意見全文"], ["部門", "燈號", "意見", "結論", "依據", "規則比對命中", "AI 引用規則"],
-    ...rows().map(r => [r.d.name, r.r?.light, r.r?.light ? LIGHT[r.r.light].name : "", r.r?.conclusion, r.r?.evidence, r.n, (r.r?.rules || []).join("、")])];
-  const hist = [[], ["歷次會診紀錄"], ["次數", "耗時", ...KB.depts.map(d => d.name)], ...state.history.map((h, i) => [`第 ${i + 1} 次 ${h.at}`, h.secs, ...KB.depts.map(d => LIGHT[h.lights[d.key]].name)])];
-  return "﻿" + [...head, ...items, ...full, ...hist].map(r => r.map(q).join(",")).join("\r\n");
+  const x = state.extracted, bf = budgetFacts(), p = proposer(), ops = opUnits();
+  const head = [["遠東經緯島 會診單（模擬資料）"], ["案件", x.title], ["提案方", p.name, $("stage").value, `決定點：${curPoint() || "—"}（含之後）`], ["觸發標籤", [...state.tags].map(t => `${t}（${state.tagEvidence.get(t) || "使用者手動加入"}）`).join("、")],
+    ...(bf ? [[bf.label || "預算", bf.text]] : []), ["耗時", timeText()], ["部門回覆", replySummaryText()], ["說明", `各部門意見供${p.name}參考，是否採納由${p.name}決定；依燈號紅→黃→綠排列`]];
+  const H = ["部門", "燈號", "結論", "建議", "對象", "時點", "歸屬", "影響層級", "依據規則", "檔案證據", "不處理的後果", `${p.name}處理狀態`, "不適用理由"];
+  const pad = row => row.concat(Array(Math.max(0, H.length - row.length)).fill(""));
+  const RH = ["部門回覆", "回覆人", "回覆時間", "回覆備註"];
+  const replyCols = u => { const r = state.results[u.key] || {};
+    if (r.light === "綠") return [`依規則已確認 ${unitGeneral(u).length} 項`, "（自動）", "", ""];
+    if (!needsReply(u)) return ["", "", "", ""];
+    const rp = state.replies[u.key] || {}, k = replyByKey(u);
+    if (!rp.s) return ["尚未回覆", "", "", rp.note || ""];
+    return [R_NAME[rp.s], k === "proc" ? "Evan" : `${OWNER_NAME[k]}（Evan 代）`, rp.at || "", rp.note || ""]; };
+  const self = [[], ["送案前自我檢查（提案方，不給燈號）"], [...H, ...RH],
+    ...selfVerdicts().map((x, i) => [...pad([i ? "" : `${p.name}（提案方）`, "—（不給燈號）", `${SV[x.v]}${x.reason ? `：${x.reason}` : ""}`, x.r.question || x.r.principle, "", "", "", "", x.r.id, x.evidence]), "", "", "", ""])];
+  const units = [[], ["各部門意見（紅→黃→綠）"], [...H, ...RH],
+    ...sortedUnits().flatMap(u => { const r = state.results[u.key] || {}, L = r.light ? LIGHT[r.light].name : (r.error ? "回覆失敗" : ""), rc = replyCols(u);
+      if (!r.suggestions?.length) return [[...pad([u.name, L, r.light === "綠" ? "無意見" : (r.conclusion || r.error)]), ...rc]];
+      return r.suggestions.map((s, i) => [i ? "" : u.name, i ? "" : L, i ? "" : r.conclusion, s.what, s.to, s.when, s.owner, s.impact, s.rules.join("、"), s.evidence, s.consequence,
+        state.statuses[s.id]?.s || "待處理", state.statuses[s.id]?.s === "不適用" ? (state.statuses[s.id]?.reason || "（未填）") : "", ...rc]); })];
+  const gen = [[], ["一般檢查清單（其他部門，依規則原文，不經 AI）"], ["檢核時點", "編號", "部門", "原則", "要問的問題"],
+    ...generalChecks().flatMap(([s, l]) => l.map(r => [s, r.id, deptName(r.from), r.principle, r.question]))];
+  const hist = [[], ["歷次會診紀錄"], ["次數", "耗時", ...ops.map(u => u.name)], ...state.history.map((h, i) => [`第 ${i + 1} 次 ${h.at}`, h.secs, ...ops.map(u => h.lights[u.key] ? LIGHT[h.lights[u.key]].name : "")])];
+  return "﻿" + [...head, ...self, ...units, ...gen, ...hist].map(r => r.map(q).join(",")).join("\r\n");
+}
+function replyMdLine(u) {
+  const r = state.results[u.key] || {};
+  if (r.light === "綠") return `- 部門回覆：依規則已確認 ${unitGeneral(u).length} 項（自動）\n`;
+  if (!needsReply(u)) return "";
+  const rp = state.replies[u.key] || {}, k = replyByKey(u);
+  if (!rp.s) return `- 部門回覆：尚未回覆${rp.note ? `（備註：${rp.note}）` : ""}\n`;
+  return `- 部門回覆：${R_NAME[rp.s]}（${k === "proc" ? "Evan" : `${OWNER_NAME[k]}（Evan 代）`}，${rp.at}）${rp.note ? `備註：${rp.note}` : ""}\n`;
 }
 function reportMd() {
-  const x = state.extracted, bf = budgetFacts();
-  return `# 遠東經緯島 會診單（模擬資料）\n\n- 案件：${x.title}\n- 入口：${deptName($("entry").value)}・${$("stage").value}\n- 觸發標籤：${[...state.tags].join("、")}\n${bf ? `- ${bf.label || "預算"}：${bf.text}\n` : ""}- 耗時：${timeText() || "—"}\n- 各部門意見供採購處參考，是否採納由採購處決定\n${state.consolidateNote ? `- 備註：${state.consolidateNote}\n` : ""}\n` +
-    `## 首屏事項\n` + (exportItems().map(([layer, i], n) => `${n + 1}. 〔${layer}〕〔${LIGHT[i.light].name}〕${i.label}（提出：${i.depts.map(deptName).join("、")}；規則：${i.rules.join("、") || "—"}；歸屬：${i.owner}；${i.impact} 暫判）\n` +
-      i.members.map(s => `   - 建議：${s.what}（對象：${s.to || "待確認"}；時點：${s.when}；${deptName(s.dept)}${s.aiDraft ? "；AI 草擬" : ""}）`).join("\n") +
-      `\n   - 處理狀態：${state.statuses[i.key]?.s || "待處理"}${state.statuses[i.key]?.s === "不適用" ? `，理由：${state.statuses[i.key]?.reason || "未填"}` : ""}`).join("\n") || "- 無") +
-    `\n\n## 各部門意見全文\n` + rows().map(r => `### ${r.d.name}｜${r.r?.light ? `${r.r.light}燈・${LIGHT[r.r.light].name}` : "—"}\n${r.r?.conclusion || ""}\n${(r.r?.suggestions || []).map(s => `- ${sugLine(s)}（${s.owner}）`).join("\n")}\n依據：${r.r?.evidence || "—"}（${(r.r?.rules || []).join("、") || "未引用規則"}；規則比對命中 ${r.n} 條）\n`).join("\n") +
-    `\n## 歷次會診紀錄\n` + state.history.map((h, i) => `- 第 ${i + 1} 次 ${h.at}（${h.secs}）：` + KB.depts.map(d => `${d.name} ${LIGHT[h.lights[d.key]].name}`).join("、")).join("\n") + "\n";
+  const x = state.extracted, bf = budgetFacts(), p = proposer(), ops = opUnits();
+  return `# 遠東經緯島 會診單（模擬資料）\n\n- 案件：${x.title}\n- 提案方：${p.name}（${ownerOf(p)}）・${$("stage").value}・決定點：${curPoint() || "—"}（含之後的決定點）\n- 部門回覆：${replySummaryText()}\n- 觸發標籤：${[...state.tags].join("、")}\n${bf ? `- ${bf.label || "預算"}：${bf.text}\n` : ""}- 耗時：${timeText() || "—"}\n- 各部門意見供${p.name}參考，是否採納由${p.name}決定\n\n` +
+    `## 送案前自我檢查｜${p.name}（提案方，不給燈號）\n` + (selfVerdicts().map(x => `- [${["ok", "na"].includes(x.v) ? "x" : " "}] ${x.r.question || x.r.principle}（${x.r.id}）— ${SV[x.v]}${x.reason ? `：${x.reason}` : ""}${x.evidence ? `（證據：${x.evidence}）` : ""}`).join("\n") || "- 這個階段沒有需要自我檢查的規則") + "\n\n" +
+    `## 各部門意見（紅→黃→綠）\n` + sortedUnits().map(u => { const r = state.results[u.key] || {};
+      return `### ${u.name}｜${r.light ? `${r.light}燈・${LIGHT[r.light].name}` : (r.error ? "回覆失敗" : "—")}\n${r.conclusion || r.error || ""}\n` +
+        (r.light === "綠" ? `- 依規則已確認的一般檢查：${unitGeneral(u).map(g => g.id).join("、") || "—"}\n` :
+        (r.suggestions || []).map(s => `- 建議：${s.what}（對象：${s.to || "待確認"}；時點：${s.when}；${s.owner}；${s.impact}；規則：${s.rules.join("、")}）\n  - 檔案證據：${s.evidence}\n${s.consequence ? `  - 不處理的後果：${s.consequence}\n` : ""}  - 處理狀態：${stText(s)}`).join("\n") + "\n") +
+        `依據：${r.evidence || "—"}（${(r.rules || []).join("、") || "未引用規則"}；規則比對命中 ${matchRules(u).length} 條）\n` + replyMdLine(u); }).join("\n") +
+    `\n## 一般檢查清單（其他部門，依規則原文，不經 AI）\n` + generalChecks().map(([s, l]) => `### ${s}\n` + l.map(r => `- ${r.id}（${deptName(r.from)}）${r.principle}：${r.question}`).join("\n")).join("\n") +
+    `\n\n## 歷次會診紀錄\n` + state.history.map((h, i) => `- 第 ${i + 1} 次 ${h.at}（${h.secs}）：` + ops.map(u => `${u.name} ${h.lights[u.key] ? LIGHT[h.lights[u.key]].name : "—"}`).join("、")).join("\n") + "\n";
 }
 async function save(filename, data) {
   try { await downloads.save({filename, data}); setStatus("st4", `已存檔：${filename}`); }
   catch (e) { setStatus("st4", e?.code === "cancelled" || e?.code === "declined" ? "已取消存檔。" : "存檔沒有完成，請再試一次。", !["cancelled","declined"].includes(e?.code)); }
 }
-const stamp = () => new Date().toISOString().slice(0, 10).replace(/-/g, "");
-$("bCsv").onclick = () => save(`經緯島會診單_${stamp()}.csv`, reportCsv());
-$("bMd").onclick = () => save(`經緯島會診單_${stamp()}.md`, reportMd());
-$("stage").onchange = () => { if (state.extracted) { renderSummary(); renderReport(); } };
+const stamp8 = () => new Date().toISOString().slice(0, 10).replace(/-/g, "");
+$("bCsv").onclick = () => save(`經緯島會診單_${stamp8()}.csv`, reportCsv());
+$("bMd").onclick = () => save(`經緯島會診單_${stamp8()}.md`, reportMd());
+$("stage").onchange = () => setStage($("stage").value);
 $("bReset").onclick = () => {
   if (state.running) return;
-  Object.assign(state, {files: [], extracted: null, tags: new Set(), tagEvidence: new Map(), results: {}, running: false, statuses: {}, history: [], consolidated: null, consolidateNote: "", seconds: null});
+  Object.assign(state, {files: [], extracted: null, tags: new Set(), tagEvidence: new Map(), results: {}, running: false, statuses: {}, history: [], seconds: null, replies: {}, changed: false, selfJudge: null});
+  clearDraft();
   renderFiles(); renderDepts(); renderReport(); setPhase(0); $("memo").value = "";
   $("summary").innerHTML = `<p class="note-s">送件後，AI 會先讀完檔案，整理出標的、預算、各家廠商條件，並判斷這件案子有哪些特徵（觸發標籤），每項都附依據。</p>`;
   $("s2").classList.add("off"); $("s3").classList.add("off"); $("bConsult").disabled = true; $("bAgain").disabled = true;

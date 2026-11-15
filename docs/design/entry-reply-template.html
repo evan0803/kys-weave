@@ -1,0 +1,341 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>部門入口與輕量回覆</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+/* 版面：依實測版的使用順序排三段——①送件（點選島嶼＋階段）②會診結果（提案方自我檢查＋其他單位卡片與回覆）③會診單（下載內容預覽） */
+:root{
+  --bg:#eef2f5; --paper:#ffffff; --soft:#f6f8fa; --ink:#1d2a36; --muted:#4f5d6a; --line:#d3dbe2; --navy:#1a3668; --on-navy:#ffffff;
+  --dept:#3d4a57; --dept-t:#eef1f4; --sel:#e3e9f4;
+  --g-bg:#e2f2e7; --g-fg:#22663a; --y-bg:#fbefcf; --y-fg:#6e4f05; --r-bg:#fae3e6; --r-fg:#8f2335;
+  --f-display:"Noto Serif TC","PMingLiU","Songti TC",serif;
+  --f-body:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1a26; --paper:#17222e; --soft:#1d2a37; --ink:#e6edf3; --muted:#a3b2c0; --line:#2a3a4b; --navy:#9cc7e6; --on-navy:#0f1a26;
+  --dept:#c9d3dc; --dept-t:#1f2b37; --sel:#1d3048;
+  --g-bg:#16301f; --g-fg:#7fd49c; --y-bg:#33290f; --y-fg:#f0c75e; --r-bg:#3a1a20; --r-fg:#f59aa7; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a26; --paper:#17222e; --soft:#1d2a37; --ink:#e6edf3; --muted:#a3b2c0; --line:#2a3a4b; --navy:#9cc7e6; --on-navy:#0f1a26;
+  --dept:#c9d3dc; --dept-t:#1f2b37; --sel:#1d3048;
+  --g-bg:#16301f; --g-fg:#7fd49c; --y-bg:#33290f; --y-fg:#f0c75e; --r-bg:#3a1a20; --r-fg:#f59aa7; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+h1,h2,h3{font-family:var(--f-display);color:var(--navy);text-wrap:balance;margin:0}
+h1{font-size:30px;letter-spacing:.04em} h2{font-size:22px} h3{font-size:17px}
+p{margin:0;max-width:68ch}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.muted{color:var(--muted);font-size:14px}
+.lead{display:grid;gap:10px}
+.status{font-size:14px;padding:4px 12px;border:1px solid var(--dept);border-radius:999px;color:var(--dept);background:var(--dept-t);width:fit-content}
+section{display:grid;gap:14px}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font-size:14px;font-weight:700;margin-right:8px;vertical-align:3px;font-family:var(--f-body)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;min-width:0}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);width:fit-content;max-width:100%}
+.seg button{font-size:14px;border:0;background:transparent;color:var(--ink);padding:8px 14px;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--on-navy);font-weight:700}
+.tag{font-size:12px;color:var(--muted);border:1px dashed var(--muted);border-radius:6px;padding:0 6px;white-space:nowrap}
+
+/* ① 入口：點選島嶼 */
+.field{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.islands{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:520px){.islands{grid-template-columns:repeat(2,1fr)}}
+.isl{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:8px 10px;min-height:60px;min-width:0}
+.isl img{width:40px;height:40px;flex:none}
+.isl b{display:block;font-size:15px;line-height:1.3}
+.isl small{display:block;font-size:12px;color:var(--muted)}
+.isl[aria-pressed="true"]{border:2px solid var(--navy);background:var(--sel);padding:7px 9px}
+.backup{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.backup select{width:auto;min-height:40px;font-size:15px;padding:6px 10px}
+.stages{display:grid;gap:8px}
+.stg{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:15px;min-height:48px}
+.stg small{font-size:12px;color:var(--muted);white-space:nowrap}
+.stg[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy);font-weight:700}
+.stg[aria-pressed="true"] small{color:var(--on-navy)}
+select,input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%;min-width:0}
+.summary{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;padding:10px 12px;background:var(--dept-t);border-radius:10px;color:var(--dept)}
+.summary b{color:var(--ink)}
+
+/* ② 結果 */
+.selfcheck{border:1px dashed var(--dept);border-radius:14px;padding:14px;display:grid;gap:10px;background:var(--dept-t)}
+.selfcheck .hd{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.selfcheck .hd .who{flex:1;min-width:150px}
+.selfcheck .hd b{font-size:17px;display:block}
+.selfcheck .hd small{font-size:13px;color:var(--muted)}
+.selfcheck .note{font-size:13px;color:var(--dept)}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.checklist li{display:flex;gap:8px;align-items:flex-start}
+.checklist li svg{margin-top:2px;color:var(--dept)}
+.checklist code{font-size:12px;color:var(--muted);font-family:ui-monospace,Consolas,monospace}
+.lightbar{display:flex;flex-wrap:wrap;gap:8px}
+.lb{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 10px 3px 4px;font-size:13px}
+.lb i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.lb i svg{width:12px;height:12px;stroke-width:2.8}
+.lb.self{border-style:dashed;color:var(--dept)}
+.progress{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--dept);flex-wrap:wrap}
+.bar{flex:1;min-width:120px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy);transition:width .3s}
+.cards{display:grid;gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--paper);display:grid;min-width:0}
+.card .hd{display:flex;gap:12px;align-items:center;padding:14px 14px 10px;flex-wrap:wrap}
+.card .who{flex:1;min-width:140px}
+.card .who b{font-size:17px;display:block}
+.card .who small{font-size:13px;color:var(--muted)}
+.avs{display:flex}
+.avs img{width:40px;height:40px;flex:none}
+.avs img+img{margin-left:-12px}
+.stamp{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.stamp i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.stamp i svg{width:15px;height:15px;stroke-width:2.6}
+.stamp.g{color:var(--g-fg)} .stamp.g i,.lb i.g{background:#2f8a4f}
+.stamp.y{color:var(--y-fg)} .stamp.y i,.lb i.y{background:#8f6406}
+.stamp.r{color:var(--r-fg)} .stamp.r i,.lb i.r{background:#b23a4e}
+.card .body{padding:0 14px 12px;display:grid;gap:6px;font-size:14px}
+.card .body ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.reply{border-top:1px dashed var(--line);padding:12px 14px;display:grid;gap:8px;background:var(--soft);border-radius:0 0 14px 14px}
+.reply.auto{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.reply .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rb{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--dept);background:var(--paper);color:var(--dept);border-radius:10px;padding:6px 12px;min-height:44px;font-size:14px;font-weight:500}
+.rb[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy);font-weight:700}
+.rlabel{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.rstate{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--dept);flex-wrap:wrap}
+.rstate.none{color:var(--muted)}
+.rstate b{color:var(--ink)}
+.reply input[type=text]{min-height:40px;font-size:15px;padding:7px 10px;background:var(--paper)}
+.as{font-size:13px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.as select{width:auto;min-height:40px;font-size:14px;padding:4px 8px}
+
+/* ③ 會診單 */
+.sheet{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:720px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+th.new{color:var(--navy);font-weight:700}
+td.new{background:var(--sel)}
+td.sec{background:var(--dept-t);font-weight:700;color:var(--dept)}
+tr:last-child td{border-bottom:0}
+pre{margin:0;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.6;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+pre mark{background:var(--sel);color:inherit;padding:0 2px;border-radius:3px}
+footer{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="lead">
+    <span class="eyebrow">遠東經緯島｜實測版設計稿 v3｜2026-11-15</span>
+    <h1>部門入口與輕量回覆</h1>
+    <p>各部門都能從自己的島送案。送案的部門就是提案方：它自己的規則變成「送案前自我檢查」，不給燈號；其他單位照常給燈號、照常回覆。按鈕都可以按。</p>
+    <span class="status">已定案：入口用「點選島嶼」｜本專案以採購處為例實測，其他部門的入口與階段為示意</span>
+  </header>
+
+  <section>
+    <h2><span class="step">1</span>送件：點選提案的島嶼，再選階段</h2>
+    <div class="seg" role="group" aria-label="示範情境">
+      <button type="button" id="scProc" aria-pressed="true">主要情境：採購處提案</button>
+      <button type="button" id="scFin" aria-pressed="false">示意：財務處提案</button>
+    </div>
+    <div class="panel">
+      <div class="field">從哪個部門提案（點島嶼）<div class="islands" id="islands"></div>
+        <label class="backup" for="selDept">點不到時也可以用清單：<select id="selDept"></select></label></div>
+      <div class="field"><span>這個部門的階段　<span class="tag" id="stageTag">知識庫線預設，待部門確認</span></span><div class="stages" id="stages"></div></div>
+      <div class="summary" id="sum"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="step">2</span>會診結果：提案方自我檢查＋其他單位意見</h2>
+    <div class="panel">
+      <div class="summary"><span>期中模擬：由 <b>Evan</b> 代各部門回覆。回覆會暫存在這台電腦的瀏覽器當草稿，正式紀錄以下載的會診單為準。</span></div>
+      <div class="lightbar" id="lightbar"></div>
+      <div id="self"></div>
+      <div class="progress"><span id="progText"></span><span class="bar"><i id="progBar"></i></span></div>
+      <div class="cards" id="cards"></div>
+    </div>
+    <p class="muted">提案方只收意見、不給自己燈號，所以沒有部門卡片，改成虛線框的自我檢查清單（不給燈號、不放回覆按鈕）。綠燈卡片自動顯示「依規則已確認 N 項」；黃燈、紅燈卡片才需要表態。</p>
+  </section>
+
+  <section>
+    <h2><span class="step">3</span>會診單（下載）照同樣方式呈現</h2>
+    <p class="muted">Excel（CSV）先列提案方自我檢查，再列各單位意見（多四欄回覆）；文字檔同樣順序。藍底是新增內容，會隨上面的操作即時更新。</p>
+    <div class="sheet"><table id="csv"></table></div>
+    <pre id="txt"></pre>
+  </section>
+
+  <footer>案件、意見、自我檢查項目、時間全部為虛構示範；名字使用島主英文名。</footer>
+</div>
+
+<script>
+const BADGE = /*BADGE_JSON*/{};
+const I = {
+  ok:"M5 12l5 5 9-10", talk:"M4 5h16v11H9l-5 4zM8 9h8M8 12h5", bang:"M12 4v10M12 19h.01",
+  confirm:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 10-4.5M15 19l2 2 5-5",
+  discuss:"M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7M18 15a6 6 0 0 1 4 5.6V21",
+  wait:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+  box:"M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"
+};
+const svg = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LIGHT = {r:["強烈建議",I.bang], y:["建議討論",I.talk], g:["無意見",I.ok]};
+const stamp = k => `<span class="stamp ${k}"><i>${svg(LIGHT[k][1])}</i>${LIGHT[k][0]}</span>`;
+const OWNER = {proc:"Evan", fin:"Jay", acct:"Maurice", intl:"Willy", aud:"Jill", jaud:"Eric"};
+const OPERATOR = "Evan";
+
+// 入口：六座島；會診單位五個（稽核處、聯稽合為 audj）
+const ISLES = [
+  {k:"proc", name:"採購處", lm:"採購交易所", unit:"proc"}, {k:"fin", name:"財務處", lm:"財務金庫", unit:"fin"},
+  {k:"acct", name:"會計處", lm:"會計帳房", unit:"acct"}, {k:"intl", name:"國際事務處", lm:"國際航港", unit:"intl"},
+  {k:"aud", name:"稽核處", lm:"稽核瞭望台", unit:"audj"}, {k:"jaud", name:"聯稽", lm:"聯稽明鏡堂", unit:"audj"}
+];
+// 知識庫線 11/15 預設階段（不含「履約後」）→ 決定點
+const FLOWS = {
+  proc: [["1 需求與標單確認","詢價前"],["2 詢價","詢價前"],["3 報價與規格分析","決標前"],["4 議價","決標前"],["5 議價說明與送簽","送簽前"]],
+  fin:  [["1 資金需求與預算確認","詢價前"],["2 付款條件與廠商財務審查","決標前"],["3 合約付款條款確認","送簽前"],["4 付款與匯款審核","付款前"]],
+  acct: [["1 預算科目與費用歸屬確認","詢價前"],["2 報價稅務審查","決標前"],["3 簽呈與合約會計條款","送簽前"],["4 請款與發票審核","付款前"]],
+  intl: [["1 貿易條件與原產地確認","詢價前"],["2 報價幣別與進口稅則審查","決標前"],["3 合約貿易條款確認","送簽前"],["4 出貨與通關文件審核","付款前"]],
+  audj: [["1 案件事前審閱","詢價前"],["2 比價與決標審查","決標前"],["3 簽呈審查","送簽前"],["4 付款審核","付款前"]]
+};
+const POINTS = ["詢價前","決標前","送簽前","付款前"];
+const UNITS = {
+  proc:{name:"採購處", lm:"採購交易所", owners:["proc"]}, fin:{name:"財務處", lm:"財務金庫", owners:["fin"]},
+  acct:{name:"會計處", lm:"會計帳房", owners:["acct"]}, intl:{name:"國際事務處", lm:"國際航港", owners:["intl"]},
+  audj:{name:"稽核／聯稽", lm:"稽核瞭望台・聯稽明鏡堂", owners:["aud","jaud"], last:true}
+};
+// 各單位對本案的意見（虛構；冰水主機案）
+const OPINION = {
+  proc:{light:"y", sug:["甲案超出預算 13%，可考慮再議價或追加預算"]},
+  fin: {light:"y", sug:["丙案預付 40%，建議討論履約保證方式"]},
+  acct:{light:"g", sug:[], okN:8},
+  intl:{light:"y", sug:["乙案 CIF 基隆，請確認保險受益人"]},
+  audj:{light:"r", sug:["收款帳戶為個人帳戶，強烈建議查核丙公司收款帳戶與登記名稱是否一致","首次交易且資本額 500 萬，建議取得實績證明後再決定"]}
+};
+// 提案方送案前自我檢查（虛構；實際取提案方自己的規則）
+const SELF = {
+  proc:["三家報價的數量、交期、保固基準是否一致","評選加權係數是否已完成簽核","超出預算的差額是否已說明原因"],
+  fin: ["預付比例是否高於公司慣例（示範值 20%）","是否已取得廠商近兩年財務報表","外幣付款是否需要預先規劃匯率避險"],
+  acct:["費用歸屬的預算科目是否正確","報價是否含稅、稅別是否寫明"],
+  intl:["貿易條件與原產地證明是否一致","進口稅則號列是否已確認"],
+  audj:["是否為指定廠商或只有一家報價","議價後是否仍超出預算"]
+};
+let entry = "proc", stage = "3 報價與規格分析";
+const replies = {proc:{}, fin:{}, acct:{}, intl:{}, audj:{}};   // 依提案單位分開保存
+const unitOf = k => ISLES.find(x => x.k === k).unit;
+const pointOf = () => FLOWS[unitOf(entry)].find(s => s[0] === stage)[1];
+
+function seed(){
+  const s = (u, k, o) => replies[u][k] = o;
+  s("proc","intl",{s:"ok", by:"intl", at:"2026-11-15 09:58", note:""});
+  s("proc","fin",{s:"talk", by:"fin", at:"2026-11-15 10:42", note:"預付保證方式想先和採購處對一下"});
+  s("fin","proc",{s:"ok", by:"proc", at:"2026-11-15 14:05", note:"議價時一併談保證方式"});
+}
+seed();
+const R = k => replies[unitOf(entry)][k] || (replies[unitOf(entry)][k] = {s:null, by:UNITS[k].owners[0], note:""});
+
+function renderEntry(){
+  const u = unitOf(entry), flow = FLOWS[u];
+  if (!flow.some(s => s[0] === stage)) stage = (u === "proc" ? flow[2] : flow[0])[0];
+  document.getElementById("islands").innerHTML = ISLES.map(x =>
+    `<button type="button" class="isl" data-k="${x.k}" aria-pressed="${x.k === entry}"><img src="${BADGE[x.k]}" alt=""><span><b>${x.name}</b><small>${x.lm}</small></span></button>`).join("");
+  document.getElementById("selDept").innerHTML = ISLES.map(x => `<option value="${x.k}"${x.k === entry ? " selected" : ""}>${x.name}</option>`).join("");
+  document.getElementById("stages").innerHTML = flow.map(([s, p]) =>
+    `<button type="button" class="stg" data-s="${s}" aria-pressed="${s === stage}"><span>${s}</span><small>決定點：${p}</small></button>`).join("");
+  document.getElementById("stageTag").textContent = u === "proc" ? "知識庫線預設，待部門確認" : "示意流程";
+  const later = POINTS.slice(POINTS.indexOf(pointOf()) + 1);
+  document.getElementById("sum").innerHTML = `<span>提案方 <b>${UNITS[u].name}</b>（${OWNER[entry]}）・階段 <b>${stage}</b></span>
+    <span>本次決定點 <b>${pointOf()}</b>${later.length ? `，之後的${later.join("、")}也一併檢查` : ""}</span>
+    <span>其他 ${Object.keys(UNITS).length - 1} 個單位給意見${u !== "audj" ? "，稽核／聯稽最後回覆" : ""}</span>`;
+  document.getElementById("scProc").setAttribute("aria-pressed", entry === "proc");
+  document.getElementById("scFin").setAttribute("aria-pressed", entry === "fin");
+  renderResult();
+}
+const setEntry = k => { entry = k; renderEntry(); };
+document.getElementById("islands").onclick = ev => { const b = ev.target.closest(".isl"); if (b) setEntry(b.dataset.k); };
+document.getElementById("selDept").onchange = ev => setEntry(ev.target.value);
+document.getElementById("stages").onclick = ev => { const b = ev.target.closest(".stg"); if (b) { stage = b.dataset.s; renderEntry(); } };
+document.getElementById("scProc").onclick = () => { entry = "proc"; stage = "3 報價與規格分析"; renderEntry(); };
+document.getElementById("scFin").onclick = () => { entry = "fin"; stage = "2 付款條件與廠商財務審查"; renderEntry(); };
+
+const RS = {ok:["已確認", I.confirm], talk:["需討論", I.discuss]};
+const now = () => { const d = new Date(), p = n => String(n).padStart(2, "0"); return `2026-11-15 ${p(d.getHours())}:${p(d.getMinutes())}`; };
+const others = () => Object.keys(UNITS).filter(k => k !== unitOf(entry)).sort((a, b) => "ryg".indexOf(OPINION[a].light) - "ryg".indexOf(OPINION[b].light));
+const needReply = k => OPINION[k].light !== "g";
+const byText = r => r.by === "proc" ? OWNER.proc : `${OWNER[r.by]}（${OPERATOR} 代）`;
+function progress(){
+  const need = others().filter(needReply);
+  return {need: need.length, auto: others().length - need.length, done: need.filter(k => R(k).s).length,
+    ok: need.filter(k => R(k).s === "ok").length, talk: need.filter(k => R(k).s === "talk").length};
+}
+function renderResult(){
+  const u = unitOf(entry), list = others();
+  document.getElementById("lightbar").innerHTML =
+    `<span class="lb self">${svg(I.box)}${UNITS[u].name}・提案方</span>` +
+    list.map(k => `<span class="lb"><i class="${OPINION[k].light}">${svg(LIGHT[OPINION[k].light][1])}</i>${UNITS[k].name}</span>`).join("");
+  document.getElementById("self").innerHTML = `<div class="selfcheck">
+    <div class="hd"><span class="avs">${UNITS[u].owners.map(o => `<img src="${BADGE[o]}" alt="島主 ${OWNER[o]}">`).join("")}</span>
+      <span class="who"><b>送案前自我檢查・${UNITS[u].name}</b><small>提案方只收意見，自己的規則列在這裡，不給燈號</small></span></div>
+    <ul class="checklist">${SELF[u].map(t => `<li>${svg(I.box)}<span>${t}</span></li>`).join("")}</ul>
+    <span class="note">共 ${SELF[u].length} 項，依「${pointOf()}」及之後的決定點挑出${u !== "proc" ? "（示意）" : ""}</span></div>`;
+  document.getElementById("cards").innerHTML = list.map(k => {
+    const c = UNITS[k], o = OPINION[k], r = R(k);
+    const head = `<div class="hd"><span class="avs">${c.owners.map(x => `<img src="${BADGE[x]}" alt="島主 ${OWNER[x]}">`).join("")}</span>
+      <span class="who"><b>${c.name}</b><small>${c.lm}${c.last ? "・最後回覆" : ""}</small></span>${stamp(o.light)}</div>`;
+    if (!needReply(k)) return `<article class="card" id="card-${k}">${head}<div class="body"><p class="muted">無意見</p></div>
+      <div class="reply auto"><span class="rlabel">部門回覆</span><span class="rstate">${svg(I.confirm)}<b>依規則已確認 ${o.okN} 項</b>・自動，不需操作</span></div></article>`;
+    const asSel = c.owners.length > 1 ? `<label class="as" for="as-${k}">回覆人<select id="as-${k}" data-k="${k}">${c.owners.map(x => `<option value="${x}"${r.by === x ? " selected" : ""}>${OWNER[x]}</option>`).join("")}</select></label>` : "";
+    const st = r.s ? `<span class="rstate">${svg(RS[r.s][1])}<b>${OWNER[r.by]}</b> ${RS[r.s][0]}・${r.at}${r.by !== "proc" ? `・由 ${OPERATOR} 代為操作` : ""}</span>` : `<span class="rstate none">${svg(I.wait)}尚未回覆</span>`;
+    return `<article class="card" id="card-${k}">${head}<div class="body"><ul>${o.sug.map(s => `<li>${s}</li>`).join("")}</ul></div>
+      <div class="reply"><span class="rlabel">部門回覆</span>
+        <div class="row"><button type="button" class="rb" data-k="${k}" data-s="ok" aria-pressed="${r.s === "ok"}">${svg(I.confirm)}已確認</button>
+          <button type="button" class="rb" data-k="${k}" data-s="talk" aria-pressed="${r.s === "talk"}">${svg(I.discuss)}需討論</button>${asSel}</div>
+        <input type="text" id="note-${k}" data-k="${k}" maxlength="60" placeholder="一行備註（選填，最多 60 字）" value="${esc(r.note)}" aria-label="${c.name}回覆備註">
+        <div>${st}</div></div></article>`;
+  }).join("");
+  const P = progress();
+  document.getElementById("progText").textContent = `需回覆 ${P.need} 張：已確認 ${P.ok}・需討論 ${P.talk}・尚未回覆 ${P.need - P.done}｜綠燈 ${P.auto} 張依規則已確認`;
+  document.getElementById("progBar").style.width = `${P.need ? P.done / P.need * 100 : 100}%`;
+  renderSheet();
+}
+const cardsEl = document.getElementById("cards");
+cardsEl.addEventListener("click", ev => {
+  const b = ev.target.closest(".rb"); if (!b) return;
+  const r = R(b.dataset.k);
+  if (r.s === b.dataset.s) { r.s = null; r.at = null; } else { r.s = b.dataset.s; r.at = now(); }
+  renderResult();
+  const again = document.querySelector(`.rb[data-k="${b.dataset.k}"][data-s="${b.dataset.s}"]`); if (again) again.focus();
+});
+cardsEl.addEventListener("change", ev => {
+  if (ev.target.matches("select[data-k]")) { R(ev.target.dataset.k).by = ev.target.value; renderResult(); }
+  if (ev.target.matches("input[data-k]")) { R(ev.target.dataset.k).note = ev.target.value.trim(); renderResult(); }
+});
+
+function renderSheet(){
+  const u = unitOf(entry), list = others(), P = progress();
+  const head = ["單位","燈號","結論","建議","…（既有欄位）"], add = ["部門回覆","回覆人","回覆時間","回覆備註"];
+  const selfRows = SELF[u].map((t, i) => [i ? "" : `${UNITS[u].name}（提案方）`, "—（不給燈號）", "送案前自我檢查", t, "…", "", "", "", ""]);
+  const rows = list.map(k => {
+    const o = OPINION[k], r = R(k);
+    if (!needReply(k)) return [UNITS[k].name, LIGHT[o.light][0], "無意見", "", "", `依規則已確認 ${o.okN} 項`, "（自動）", "", ""];
+    return [UNITS[k].name, LIGHT[o.light][0], `${o.sug.length} 條建議`, o.sug[0], "…", r.s ? RS[r.s][0] : "尚未回覆", r.s ? byText(r) : "", r.s ? r.at : "", r.note || ""];
+  });
+  const tr = (r, sec) => `<tr>${r.map((v, i) => `<td${i >= 5 ? ' class="new"' : sec && i < 3 ? ' class="sec"' : ""}>${esc(v)}</td>`).join("")}</tr>`;
+  document.getElementById("csv").innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}${add.map(h => `<th class="new">${h}</th>`).join("")}</tr></thead><tbody>` +
+    selfRows.map(r => tr(r, true)).join("") + rows.map(r => tr(r, false)).join("") + "</tbody>";
+  const lines = [`遠東經緯島 會診單（模擬）`, `<mark>提案方：${UNITS[u].name}（${OWNER[entry]}）　階段：${stage}　決定點：${pointOf()}（含之後的決定點）</mark>`,
+    `<mark>部門回覆：需回覆 ${P.need} 張，已確認 ${P.ok}、需討論 ${P.talk}、尚未回覆 ${P.need - P.done}；綠燈 ${P.auto} 張依規則已確認（期中由 ${OPERATOR} 代各部門操作）</mark>`, "",
+    `<mark>■ 送案前自我檢查｜${UNITS[u].name}（提案方，不給燈號）</mark>`, ...SELF[u].map(t => `<mark>- [ ] ${esc(t)}</mark>`), ""];
+  list.forEach(k => {
+    const o = OPINION[k], r = R(k);
+    lines.push(`■ ${UNITS[k].name}｜${LIGHT[o.light][0]}`);
+    if (!needReply(k)) { lines.push("無意見", `<mark>- 部門回覆：依規則已確認 ${o.okN} 項（自動）</mark>`, ""); return; }
+    o.sug.forEach(s => lines.push(`- 建議：${esc(s)}`));
+    lines.push(`<mark>- 部門回覆：${r.s ? `${RS[r.s][0]}（${byText(r)}，${r.at}）${r.note ? `備註：${esc(r.note)}` : ""}` : "尚未回覆"}</mark>`, "");
+  });
+  document.getElementById("txt").innerHTML = lines.join("\n");
+}
+renderEntry();
+</script>

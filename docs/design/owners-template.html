@@ -1,0 +1,159 @@
+<meta charset="utf-8">
+<title>經緯島島主設計稿</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
+<style>
+/* 版面：先介紹六位島主，再示範兩個真實場景：展示版群島（島主在島上散步）、實測版部門卡片 */
+:root{
+  --bg:#eef2f5; --paper:#ffffff; --soft:#f6f8fa; --sky:#dfe9f1; --ink:#1d2a36; --muted:#4f5d6a; --line:#d3dbe2; --navy:#1a3668;
+  --dept:#3d4a57; --dept-t:#eef1f4;
+  --g-fg:#22663a; --y-fg:#6e4f05; --r-fg:#8f2335;
+  --f-display:"Noto Serif TC","PMingLiU","Songti TC",serif;
+  --f-body:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  --shadow:0 6px 20px rgba(22,50,79,.12);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1a26; --paper:#17222e; --soft:#1d2a37; --sky:#162638; --ink:#e6edf3; --muted:#a3b2c0; --line:#2a3a4b; --navy:#9cc7e6;
+  --dept:#c9d3dc; --dept-t:#1f2b37; --g-fg:#7fd49c; --y-fg:#f0c75e; --r-fg:#f59aa7; --shadow:0 6px 20px rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a26; --paper:#17222e; --soft:#1d2a37; --sky:#162638; --ink:#e6edf3; --muted:#a3b2c0; --line:#2a3a4b; --navy:#9cc7e6;
+  --dept:#c9d3dc; --dept-t:#1f2b37; --g-fg:#7fd49c; --y-fg:#f0c75e; --r-fg:#f59aa7; --shadow:0 6px 20px rgba(0,0,0,.4); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65}
+.wrap{max-width:1100px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+h1,h2,h3{font-family:var(--f-display);color:var(--navy);text-wrap:balance;margin:0}
+h1{font-size:32px;letter-spacing:.04em} h2{font-size:23px} h3{font-size:18px}
+p{margin:0;max-width:68ch}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.muted{color:var(--muted);font-size:14px}
+.lead{display:grid;gap:10px}
+.status{font-size:14px;padding:4px 12px;border:1px solid var(--dept);border-radius:999px;color:var(--dept);width:fit-content;background:var(--dept-t)}
+section{display:grid;gap:16px}
+
+/* 島主介紹 */
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 12px;display:grid;justify-items:center;gap:6px;text-align:center}
+.person img.full{height:150px;width:auto;max-width:100%}
+.person b{font-size:17px}
+.person small{font-size:13px;color:var(--muted)}
+.person img.badge{width:44px;height:44px}
+
+/* 展示版群島：島主散步 */
+.sea{background:var(--sky);border-radius:16px;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px}
+@media (max-width:560px){.sea{grid-template-columns:repeat(2,1fr)}}
+.isle{position:relative;display:grid;justify-items:center;padding-top:36px;min-width:0}
+.isle img.land{width:100%;max-width:220px;height:auto;display:block}
+.walk{position:absolute;top:var(--wt,40%);left:var(--from,26%);width:17%;max-width:40px;animation:stroll var(--dur,11s) ease-in-out var(--delay,0s) infinite}
+.walk img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:step .55s ease-in-out infinite;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+@keyframes stroll{0%,8%{left:var(--from,26%)}46%,58%{left:var(--to,60%)}96%,100%{left:var(--from,26%)}}
+@keyframes step{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6%) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.walk,.walk img{animation:none}}
+.paused .walk,.paused .walk img{animation-play-state:paused}
+.lbl{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 7px;display:flex;gap:6px;align-items:center;white-space:nowrap;box-shadow:var(--shadow);font-size:12px;max-width:100%}
+.lbl b{font-family:var(--f-display);font-size:13px}
+.lbl span{color:var(--muted);font-size:11px}
+.lbl i.dot{width:9px;height:9px;border-radius:50%;background:var(--dept);flex:none}
+.lbl .lamp{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--paper)}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.controls button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+.controls button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+/* 實測版部門卡片 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.dept{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;background:var(--paper)}
+.dept .hd{display:flex;align-items:center;gap:12px}
+.dept .pic{position:relative;width:84px;height:84px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--dept-t);flex:none}
+.dept .pic img.land{width:78px;height:78px;object-fit:contain}
+.dept .pic img.ofig{position:absolute;right:-8px;bottom:-6px;height:50px;width:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.dept .who{flex:1;min-width:0}
+.dept .who b{font-size:18px;display:block}
+.dept .who small{font-size:13px;color:var(--muted);display:block}
+.owner{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin-top:2px}
+.owner .tagname{border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:0 6px;font-weight:700;color:var(--ink)}
+.dept p{margin:0;font-size:14px}
+.stamp{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;flex:none}
+.stamp i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.stamp i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.stamp.y{color:var(--y-fg)} .stamp.y i{background:#8f6406}
+.stamp.r{color:var(--r-fg)} .stamp.r i{background:#b23a4e}
+.stamp.g{color:var(--g-fg)} .stamp.g i{background:#2f8a4f}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px}
+.rule p{font-size:14px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header class="lead">
+    <span class="eyebrow">遠東經緯島｜C 線設計稿 v0.2｜2026-11-14</span>
+    <h1>經緯島島主</h1>
+    <p>六座島各有一位島主。島主平時在自己的島上散步，島名標籤寫著他們的名字；會診時燈號照舊亮在標籤右側，人物不變色。</p>
+    <span class="status">已選定：島主在島上走動（Evan 2026-11-14）</span>
+  </header>
+
+  <section>
+    <h2>六位島主</h2>
+    <div class="roster" id="roster"></div>
+    <p class="muted">插畫由 Evan 提供，已去除白底；下排小圓是同一張圖裁出的頭像，可用在名單或圖例。</p>
+  </section>
+
+  <section>
+    <h2>展示版群島（離線版相同）</h2>
+    <div class="controls"><button type="button" id="pause" aria-pressed="false">暫停走動</button><span class="muted">島主在島頂左右來回散步，走到一端會停一下再折返；每座島步調不同，不會整齊劃一。</span></div>
+    <div class="sea" id="sea"></div>
+  </section>
+
+  <section>
+    <h2>實測版部門卡片</h2>
+    <p class="muted">卡片較小，島主站在島嶼插畫右下角、不走動；名字寫在部門名稱下方。</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>規則</h2>
+    <div class="rules">
+      <div class="rule"><h3>燈號不放在人身上</h3><p>人物不加光暈、不變色；燈號只在標籤右側小圓點與卡片的圓章。</p></div>
+      <div class="rule"><h3>只寫英文名</h3><p>展示版公開，島主一律寫英文名，不放中文姓名與職稱。</p></div>
+      <div class="rule"><h3>走動要安靜</h3><p>步調慢、幅度小；使用者若在系統設定「減少動態效果」，島主改為站著不動。</p></div>
+      <div class="rule"><h3>離線可用</h3><p>人物圖片和島嶼插畫一樣內嵌在網頁裡，斷網也能顯示。</p></div>
+    </div>
+  </section>
+
+  <footer>案件內容與意見為虛構示範。</footer>
+</div>
+
+<script>
+const ISLAND = /*IMG_JSON*/{};
+const OWNER = /*OWNER_JSON*/{};
+const DEPTS = [
+  {id:"proc", name:"採購處", lm:"採購交易所", who:"Evan", lamp:"y", note:"甲案超出預算 13%，可考慮再議價。", walk:{dur:"12s", delay:"0s",  from:"24%", to:"60%"}},
+  {id:"fin",  name:"財務處", lm:"財務金庫",  who:"Jay", lamp:"y", note:"丙案預付 40%，建議討論保證方式。", walk:{dur:"10s", delay:"-3s", from:"58%", to:"26%"}},
+  {id:"acct", name:"會計處", lm:"會計帳房",  who:"Maurice", lamp:"g", note:"入帳與發票方式無意見。", walk:{dur:"13s", delay:"-6s", from:"26%", to:"62%"}},
+  {id:"intl", name:"國際事務處", lm:"國際航港", who:"Willy", lamp:"y", note:"CIF 基隆，請確認保險受益人。", walk:{dur:"11s", delay:"-2s", from:"60%", to:"28%"}},
+  {id:"aud",  name:"稽核處", lm:"稽核瞭望台", who:"Jill", lamp:"r", note:"丙公司以個人帳戶收款，強烈建議查核。", walk:{dur:"12.5s", delay:"-8s", from:"24%", to:"58%"}},
+  {id:"jaud", name:"聯稽", lm:"聯稽明鏡堂", who:"Eric", lamp:"r", note:"首次交易且資本額偏低，強烈建議討論。", walk:{dur:"10.5s", delay:"-5s", from:"60%", to:"26%"}}
+];
+const LAMP = {g:"#2f8a4f", y:"#b98309", r:"#c2475b"};
+const LIGHT = {g:["無意見","M5 12l5 5 9-10"], y:["建議討論","M4 5h16v11H9l-5 4zM8 9h8M8 12h5"], r:["強烈建議","M12 4v10M12 19h.01"]};
+const stamp = k => `<span class="stamp ${k}"><i><svg viewBox="0 0 24 24"><path d="${LIGHT[k][1]}"/></svg></i>${LIGHT[k][0]}</span>`;
+
+document.getElementById("roster").innerHTML = DEPTS.map(d =>
+  `<div class="person"><img class="full" src="${OWNER[d.id].full}" alt="島主 ${d.who}"><b>${d.who}</b><small>${d.lm}・${d.name}</small><img class="badge" src="${OWNER[d.id].badge}" alt=""></div>`).join("");
+
+document.getElementById("sea").innerHTML = DEPTS.map(d => {
+  const w = d.walk;
+  return `<div class="isle"><div class="lbl"><i class="dot"></i><b>${d.lm}</b><span>${d.who}</span><em class="lamp" style="background:${LAMP[d.lamp]}" title="會診燈號"></em></div>
+    <img class="land" src="${ISLAND[d.id]}" alt="${d.lm}插畫">
+    <span class="walk" style="--dur:${w.dur};--delay:${w.delay};--from:${w.from};--to:${w.to}"><img src="${OWNER[d.id].full}" alt="島主 ${d.who}"></span></div>`;
+}).join("");
+
+document.getElementById("cards").innerHTML = ["proc", "aud", "intl"].map(id => {
+  const d = DEPTS.find(x => x.id === id);
+  return `<article class="dept"><div class="hd"><div class="pic"><img class="land" src="${ISLAND[id]}" alt="${d.lm}插畫"><img class="ofig" src="${OWNER[id].full}" alt=""></div>
+    <div class="who"><b>${d.name}</b><small>${d.lm}${id === "aud" ? "・最後回覆" : ""}</small><span class="owner">島主 <span class="tagname">${d.who}</span></span></div>${stamp(d.lamp)}</div><p>${d.note}</p></article>`;
+}).join("");
+
+const btn = document.getElementById("pause"), sea = document.getElementById("sea");
+btn.onclick = () => { const p = sea.classList.toggle("paused"); btn.setAttribute("aria-pressed", p); btn.textContent = p ? "繼續走動" : "暫停走動"; };
+</script>
