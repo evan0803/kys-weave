@@ -1,0 +1,232 @@
+<!-- 劇本一動畫層：由 tools/story/build_story.py 插入 index.html 的 </body> 之前。
+     文字一律取自 index.html 的 STEPS／CASE／REPORT，不另寫一份；畫面狀態是「步驟＋秒數」的純函式，所以能拖曳、倒退、暫停。 -->
+<style>
+/* 版面 v2：左側固定說明欄、底部播放列、其餘整塊留給六座島，任何面板都不疊在島上 */
+:root{--pw:clamp(340px,27vw,420px);--bh:64px}
+body.sa .toolbar,body.sa .brand,body.sa .sim{display:none}
+body.sa #scene{left:var(--pw);bottom:var(--bh)}
+body.sa.wide #scene{left:0}
+#saPanel{position:fixed;left:0;top:0;bottom:var(--bh);width:var(--pw);background:var(--paper);border-right:1px solid var(--line);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px)}
+body.sa.wide #saPanel{display:none}
+#saHead{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line)}
+#saHead img{width:30px;height:30px;border-radius:6px}
+#saHead b{font-family:var(--f-display);font-size:calc(var(--fs) + 5px);color:var(--navy);white-space:nowrap;flex:1}
+#saHead canvas{width:66px;height:45px;border-radius:5px;display:block}
+#saHead small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;line-height:1.4;white-space:nowrap}
+#saFoot{font-size:12px;color:var(--muted);line-height:1.5;padding:8px 20px;border-top:1px solid var(--line)}
+#saFoot strong{color:var(--warn)}
+body.sa #story{position:static;width:auto;max-height:none;flex:1;min-height:0;overflow:auto;border:0;border-radius:0;box-shadow:none;padding:14px 20px}
+body.sa #story h2{display:flex;align-items:center;gap:10px}
+#story p{margin:8px 0}
+#saAv{width:44px;height:44px;flex:none}
+#story .it{will-change:opacity,transform}
+#saBar{position:fixed;left:0;right:0;bottom:0;height:var(--bh);display:flex;gap:10px;align-items:center;background:var(--paper);border-top:1px solid var(--line);padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+#saBar button,#story .nav button{font:inherit;font-size:calc(var(--fs) - 1px);border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+html.present #saBar button{font-size:15px;padding:6px 9px}
+#saBar button:hover{background:var(--sky2)}
+#saBar button:disabled{opacity:.35;cursor:default}
+#saBar #saPlay{background:var(--navy);color:var(--paper);border-color:var(--navy);min-width:68px}
+#saSegs{flex:1;display:flex;gap:4px;min-width:0}
+#saBar #saSegs button{flex:1;min-width:0;border:0;padding:2px 0;background:transparent;display:flex;flex-direction:column;gap:4px;align-items:stretch;border-radius:4px}
+#saSegs span{font-size:12px;color:var(--muted);display:flex;gap:4px;align-items:center;justify-content:center;min-height:12px}
+#saSegs .now span{color:var(--ink);font-weight:700}
+#saSegs em{width:8px;height:8px;border-radius:50%;display:none}
+#saSegs u{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden;text-decoration:none}
+#saSegs u i{display:block;height:100%;width:100%;background:var(--navy);transform-origin:0 50%;transform:scaleX(0)}
+#saSay{position:fixed;left:calc(50% + var(--pw)/2);top:max(14px,env(safe-area-inset-top,0px));transform:translateX(-50%);padding:7px 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line);pointer-events:none;white-space:nowrap;font-size:calc(var(--fs) + 1px);font-weight:500}
+body.sa.wide #saSay{left:50%}
+#saSay .stamp{font-size:inherit}
+#saSay .stamp i{transform:scale(var(--k,1)) rotate(var(--r,0deg))}
+.saBig canvas{width:100%;height:auto;display:block;border-radius:6px}
+.saRep{display:grid}
+.saRep>div{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.saRep .stamp{grid-column:2;justify-self:end;grid-row:1}
+.saRep b{grid-row:1}
+.saRep span.o,.saRep span.a{grid-column:1/-1}
+.saRep span.a{color:var(--muted);font-size:calc(var(--fs) - 1px)}
+.saB{margin:8px 0;padding:12px 14px;border-radius:12px;background:var(--sky2)}
+.saB h4{margin:0 0 8px;font-size:calc(var(--fs) - 1px);font-weight:700}
+.saB svg{display:block;width:100%;height:auto;overflow:visible}
+.saB svg text{font-family:var(--f-body);fill:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.saB svg .m{fill:var(--muted);font-size:12px}
+.saB svg .b{font-weight:700;font-size:18px}
+.saB .cap{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+.saMap{display:grid;gap:6px}
+.saMap>div{display:grid;grid-template-columns:34px 78px 1fr;gap:6px;align-items:center;font-size:13px}
+.saMap img{width:32px;height:32px}
+.saMap .tg{display:flex;flex-wrap:wrap;gap:4px}
+.saMap .tg span{font-size:12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);padding:1px 8px;margin:0}
+.saDots{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.saDots i{aspect-ratio:1;border-radius:5px;background:var(--line);font-style:normal;font-size:11px;display:grid;place-items:center;color:var(--muted)}
+.saDots i.hit{background:var(--navy);color:var(--paper);font-weight:700}
+.saDots i.adv{outline:3px solid var(--accent);outline-offset:1px}
+@media (max-width:1100px){#saBar{--x:0}#saBig,#saMinB{display:none}}
+@media (max-width:720px){:root{--bh:96px}#saPanel{top:44%;width:auto;right:0;border-right:0;border-top:1px solid var(--line);padding-top:0}
+ body.sa #scene{left:0;bottom:56%}body.sa.wide #scene{bottom:var(--bh)}#saHead{padding:8px 16px}#saHead b{font-size:15px}#saFoot{display:none}body.sa #story{padding:10px 16px}
+ #saSay,body.sa.wide #saSay{left:50%;top:8px;font-size:13px;padding:4px 10px}
+ #saBar{flex-wrap:wrap;gap:6px 8px;padding-block:8px;justify-content:center}#saSegs{order:-1;flex-basis:100%}#saSegs span b{display:none}#saBar button{padding:5px 8px;font-size:12px}#saMode{display:none}}
+</style>
+<aside id="saPanel" hidden><div id="saHead"><img alt="" id="saLogo"><b>遠東經緯島</b><small>經緯布<br><span id="saCnt"></span></small><canvas id="saCv" width="352" height="240"></canvas></div><div id="saSlot" hidden></div><div id="saFoot"><strong>模擬環境</strong>　個案、廠商與金額皆為虛構；條目為示範內容，待各部門確認。</div></aside>
+<div id="saSay" hidden></div>
+<nav id="saBar" aria-label="動畫播放列" hidden>
+  <button id="saPrev" type="button">上一步</button><button id="saPlay" type="button">暫停</button><button id="saNext" type="button">下一步</button>
+  <div id="saSegs"></div>
+  <button id="saSpeed" type="button" title="播放速度">1×</button><button id="saMode" type="button" title="自動接續，或每一步播完先停下等你按">自動接續</button><button id="saBig" type="button" aria-pressed="false">放大字級</button><button id="saMinB" type="button">只看島嶼</button><button id="saEnd" type="button">結束</button>
+</nav>
+<script>
+(function(){
+const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=k=>k*k*(3-2*k),ramp=(t,a,d)=>cl((t-a)/d);
+const pop=k=>k<=0?0:k>=1?1:1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2);      // 彈一下再定位
+const bar=$('#saBar'),panel=$('#saPanel'),say=$('#saSay'),segs=$('#saSegs'),cv=$('#saCv'),cx=cv.getContext('2d');
+const NAMES=['送件','派案','財務','會計','國際','稽核','聯稽','彙整'],SPEEDS=[1,1.5,2,.75];
+const DEPT5=STEPS.slice(2,7).map(s=>s.focus);               // 走查順序照 STEPS
+const SHORT={ok:'無意見',warn:'建議討論',bad:'強烈建議'};
+const ICO={ok:'M5 12l5 5 9-10',warn:'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',bad:'M12 4v10M12 19h.01'};
+const stamp=(l,t)=>`<span class="stamp ${{ok:'g',warn:'y',bad:'r'}[l]}"><i><svg viewBox="0 0 24 24"><path d="${ICO[l]}"/></svg></i>${t}</span>`;
+let lt=0,playing=false,speed=0,auto1=true,D=20,items=[],times=[],tEnd=0,active=-1,last=performance.now(),min=false,off={x:0,y:0},goal=null;
+
+/* ---------- 各步圖解（數字取自 CASE、STEPS、quote()，不另造） ---------- */
+// 標籤對應部門：依各部門規則的適用情境（F-01/02/03、A-01、I-01/03、S-02、U-15/16）
+const TAGMAP={fin:['外幣計價','預付 30%','投資效益'],acct:['含境外勞務'],intl:['進口 CIF','多國零件'],aud:['代理商報價'],jaud:['首次交易','預付 30%']};
+const BOARD={
+ 1:()=>`<h4>命中哪個標籤，就派給哪個部門</h4><div class="saMap">${DEPT5.map(id=>`<div><img alt="" src="${OWNER_IMG[id].badge}"><b>${DM[id].name}</b><div class="tg">${TAGMAP[id].map(t=>`<span data-tag="${t}">${t}</span>`).join('')}</div></div>`).join('')}</div>`,
+ 2:()=>`<h4>回收年限</h4><svg viewBox="0 0 300 108"><text class="b" id="fxN" x="0" y="20">0.0 年</text><text class="m" x="300" y="20" text-anchor="end">示範門檻 5 年</text>
+   <rect x="0" y="40" width="300" height="24" rx="5" fill="var(--line)"/><rect id="fxBar" x="0" y="40" width="0" height="24" rx="5" fill="var(--navy)"/><path d="M250 32V72" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>
+   ${[0,1,2,3,4,5,6].map(i=>`<text class="m" x="${i*50}" y="88" text-anchor="${i?i===6?'end':'middle':'start'}">${i}</text>`).join('')}</svg><div class="cap">NT$25,200,000 ÷ 年節省 NT$6,200,000</div>`,
+ 3:()=>`<h4>報價拆成兩筆，稅務才好判斷</h4><svg viewBox="0 0 300 112"><g id="fxL"><rect x="0" y="22" width="150" height="50" rx="6" fill="var(--navy)"/><text x="75" y="52" text-anchor="middle" style="fill:var(--paper);font-weight:700">設備款</text></g>
+   <g id="fxR"><rect x="150" y="22" width="150" height="50" rx="6" fill="var(--accent)"/><text x="225" y="52" text-anchor="middle" style="fill:#fff;font-weight:700">安裝費</text></g>
+   <text id="fxT" x="150" y="14" text-anchor="middle">一筆總價</text><g id="fxA"><text class="m" x="72" y="94" text-anchor="middle">設備買賣</text><text class="m" x="228" y="94" text-anchor="middle">境外勞務，確認扣繳</text></g></svg><div class="cap">兩塊大小只是示意，實際金額待廠商分列。</div>`,
+ 4:()=>{return `<h4>名古屋港 → 台中港</h4><svg viewBox="0 0 300 142"><path d="M18 40C90 8 210 8 282 40" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="5 5"/><circle cx="18" cy="40" r="5" fill="var(--navy)"/><circle cx="282" cy="40" r="5" fill="var(--navy)"/>
+   <g id="fxShip"><path d="M-15 0h30l-6 9h-18z" fill="var(--navy)"/><rect x="-9" y="-7" width="8" height="7" fill="var(--accent)"/><rect x="0" y="-7" width="8" height="7" fill="var(--muted)"/></g>
+   <text class="m" x="0" y="62">名古屋港</text><text class="m" x="300" y="62" text-anchor="end">台中港</text>
+   <g transform="translate(0,78)"><rect x="0" y="12" width="141" height="18" rx="3" fill="none" stroke="var(--muted)" stroke-width="2"/><text class="m" x="158" y="26">40 呎高櫃內寬 2.35 m</text><rect id="fxW" x="0" y="38" width="0" height="18" rx="3" fill="var(--navy)"/><text class="m" x="158" y="52">設備寬 2.5 m，超出</text><path id="fxO" d="M141 6V62" stroke="var(--bad)" stroke-width="2" stroke-dasharray="3 3"/></g></svg>`},
+ 5:()=>`<h4>代理商規模與案件相比</h4><svg viewBox="0 0 300 118"><text class="m" x="0" y="14">代理商資本額 NT$5,000,000</text><rect id="fxA" x="0" y="22" width="0" height="20" rx="4" fill="var(--muted)"/><text class="m" x="0" y="66">案件金額 NT$25,200,000</text><rect id="fxB" x="0" y="74" width="0" height="20" rx="4" fill="var(--navy)"/><text class="m" id="fxT" x="300" y="114" text-anchor="end">案件約為資本額的 5 倍</text></svg>`,
+ 7:()=>`<div class="saBig"><canvas id="saCv2" width="352" height="240"></canvas></div>`,
+ 6:()=>`<h4>43 條請購採購原則，命中 4 條</h4><div class="saDots">${Array.from({length:43},(_,i)=>`<i data-n="${i+1}">${i+1}</i>`).join('')}</div><div class="cap">框線為 U-16 進階條件，轉聯稽窗口會診。</div>`
+};
+const FX={
+ 1:(b,t)=>{b.querySelectorAll('.tg span').forEach(s=>{const i=items.findIndex(e=>e.textContent===s.dataset.tag);const k=i<0?1:ramp(t,times[i]+.5,.4);s.style.opacity=k;s.style.transform=`scale(${.6+.4*pop(k)})`})},
+ 2:(b,t)=>{const k=ease(ramp(t,2.2,3)),y=25200000/6200000*k;b.querySelector('#fxN').textContent=`${y.toFixed(1)} 年`;b.querySelector('#fxBar').setAttribute('width',y*50)},
+ 3:(b,t)=>{const k=ease(ramp(t,5,1.4)),q=s=>b.querySelector(s);q('#fxL rect').setAttribute('width',150-6*k);q('#fxR rect').setAttribute('x',150+6*k);q('#fxR rect').setAttribute('width',150-6*k);q('#fxR rect').setAttribute('fill',k>.02?'var(--accent)':'var(--navy)');q('#fxL text').style.opacity=q('#fxR text').style.opacity=q('#fxA').style.opacity=k;q('#fxT').style.opacity=1-k},
+ 4:(b,t)=>{const q=s=>b.querySelector(s),k=ease(ramp(t,2,6)),u=1-k,x=u*u*u*18+3*u*u*k*90+3*u*k*k*210+k*k*k*282,y=u*u*u*40+3*u*u*k*8+3*u*k*k*8+k*k*k*40;q('#fxShip').setAttribute('transform',`translate(${x},${y-4})`);
+   q('#fxW').setAttribute('width',150*ease(ramp(t,5,1.6)));q('#fxO').style.opacity=ramp(t,6.4,.4);},
+ 5:(b,t)=>{const q=s=>b.querySelector(s);q('#fxA').setAttribute('width',300*5/25.2*ease(ramp(t,3,.8)));q('#fxB').setAttribute('width',300*ease(ramp(t,4,1.8)));q('#fxT').style.opacity=ramp(t,5.8,.5)},
+ 6:(b,t)=>{[15,16,20,34].forEach((n,j)=>{const li=items.findIndex(e=>e.textContent.startsWith('U-'+n)),a=li<0?3+j:times[li],e=b.querySelector(`[data-n="${n}"]`),k=ramp(t,a,.45);e.classList.toggle('hit',k>0);e.classList.toggle('adv',n===16&&k>.6);e.style.transform=`scale(${k>0?.6+.4*pop(k):1})`})}
+};
+
+/* ---------- 3D 加掛：會跑的經線、公文、回覆單 ---------- */
+function growTube(curve){const m=new THREE.Mesh(new THREE.TubeGeometry(curve,64,.09,6,false),new THREE.MeshBasicMaterial({transparent:true,opacity:.95}));m.visible=false;scene.add(m);
+  return k=>{m.visible=k>0;const n=64,c=Math.round(n*cl(k))*36;m.geometry.setDrawRange(0,c);m.material.color.set(css('--navy'))}}
+function growTubeRev(curve){return growTube(new THREE.CatmullRomCurve3(trim(curve).points.reverse()))}
+const trim=c=>new THREE.CatmullRomCurve3(Array.from({length:24},(_,i)=>c.getPoint(.15+.85*i/23)));
+const tubeIn=growTube(trim(threads.proc.curve)),tubeOut={};DEPT5.forEach(id=>tubeOut[id]=growTubeRev(threads[id].curve));
+function paper(color){const c=document.createElement('canvas');c.width=192;c.height=144;const x=c.getContext('2d');
+  x.fillStyle='#fffdf7';x.strokeStyle='#16324f';x.lineWidth=7;x.beginPath();x.rect(6,6,180,132);x.fill();x.stroke();
+  x.lineWidth=5;if(color){x.strokeStyle='#9aa7b3';[38,62,86].forEach(y=>{x.beginPath();x.moveTo(26,y);x.lineTo(y===86?90:166,y);x.stroke()});x.fillStyle=color;x.beginPath();x.arc(146,104,25,0,7);x.fill()}
+  else{x.beginPath();x.moveTo(8,10);x.lineTo(96,84);x.lineTo(184,10);x.stroke()}
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,fog:false}));s.renderOrder=20;s.visible=false;scene.add(s);return s}
+const mail=paper(),mails={},slips={};DEPT5.forEach(id=>{mails[id]=paper();slips[id]=paper(css('--'+STEPS.find(s=>s.focus===id).light))});
+function ride(s,curve,k,size,rev){s.visible=k>0&&k<1;if(!s.visible)return;const e=ease(k);s.position.copy(curve.getPoint(rev?1-e:e));s.position.y+=1.1;const z=size*(k<.12?pop(k/.12):k>.9?(1-k)/.1:1);s.scale.set(z*1.33,z,1)}
+
+/* ---------- 鏡頭：自動框住六座島＋廣場，並錯開角度讓對面的島不被擋 ---------- */
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),FIT=new Map(),tc=new THREE.PerspectiveCamera();
+function fit(ang,el){const a=host.clientWidth/host.clientHeight,key=[ang.toFixed(3),el,a.toFixed(3)].join();if(FIT.has(key))return FIT.get(key);
+  tc.fov=camera.fov;tc.aspect=a;tc.near=.1;tc.far=600;tc.updateProjectionMatrix();
+  const L=V(0,0,0),dir=V(Math.cos(ang)*Math.cos(el),Math.sin(el),Math.sin(ang)*Math.cos(el)),v=V();
+  const box=d=>{tc.position.copy(dir).multiplyScalar(d);tc.lookAt(L);tc.updateMatrixWorld();const r=V().setFromMatrixColumn(tc.matrixWorld,0),u=V().setFromMatrixColumn(tc.matrixWorld,1);let x0=9,x1=-9,y0=9,y1=-9;
+    const put=(p,hw,up,dn)=>[[-hw,0],[hw,0],[0,up],[0,-dn]].forEach(([x,y])=>{v.copy(p).addScaledVector(r,x).addScaledVector(u,y).project(tc);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)});
+    DEPTS.forEach(q=>put(q.pos,3.9,6,5.2));put(V(0,2.2,0),4.6,5,6);return {x0,x1,y0,y1}};
+  let lo=26,hi=140;for(let i=0;i<24;i++){const m=(lo+hi)/2,b=box(m);(b.x1-b.x0<1.92&&b.y1-b.y0<1.76)?hi=m:lo=m}
+  const b=box(hi),o={p:dir.clone().multiplyScalar(hi),l:L,o:{x:(b.x0+b.x1)/2,y:(b.y0+b.y1)/2+.05}};FIT.set(key,o);return o}
+const near=(c,z)=>({p:c.p.clone().multiplyScalar(z),l:c.l,o:c.o});
+const OVER=()=>fit(Math.PI*2/3,.74);
+function view(id){const i=DEPTS.findIndex(d=>d.id===id);return fit(-Math.PI/2+i*Math.PI/3+.4,.7)}
+function mix(a,b,k){if(k<=0)return a;if(k>=1)return b;const pa=Math.atan2(a.p.z,a.p.x),pb=Math.atan2(b.p.z,b.p.x);let da=pb-pa;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+  const ra=Math.hypot(a.p.x,a.p.z),rb=Math.hypot(b.p.x,b.p.z),r=ra+(rb-ra)*k,g=pa+da*k;return {p:V(Math.cos(g)*r,a.p.y+(b.p.y-a.p.y)*k,Math.sin(g)*r),l:a.l.clone().lerp(b.l,k),o:{x:a.o.x+(b.o.x-a.o.x)*k,y:a.o.y+(b.o.y-a.o.y)*k}}}
+function shot(i,t,d){const s=STEPS[i];if(i===0)return mix(near(view('proc'),1.06-.06*ease(ramp(t,1,d-4))),OVER(),ease(ramp(t,d-3,2.6)));
+  if(s.focus==='plaza')return near(OVER(),1.05-.05*ease(ramp(t,0,d)));
+  return near(view(s.focus),1.06-.06*ease(ramp(t,1,d-2)))}
+function camera1(){const prev=si===0||si===1||si===2?OVER():view(STEPS[si-1].focus);
+  const c=mix(prev,shot(si,lt,D),reduce?1:ease(ramp(lt,0,2.2)));camera.position.copy(c.p);controls.target.copy(c.l);off=c.o}
+
+/* ---------- 經緯布：經線＝六部門，緯線顏色＝該部門燈號 ---------- */
+const WEFT=[...DEPT5,'proc'];
+function drawCloth(warp,weft){const W=352,H=240,n=24,m=24,cw=W/n,ch=H/m;cx.clearRect(0,0,W,H);cx.fillStyle=css('--sky2');cx.fillRect(0,0,W,H);
+  for(let c=0;c<n;c++){const k=ease(cl(warp*1.6-(c/n)*.6));cx.fillStyle=css('--line');cx.fillRect(c*cw+cw*.4,0,cw*.2,H);cx.fillStyle=css('--c-proc');cx.fillRect(c*cw+cw*.28,0,cw*.44,H*k)}
+  const rows=weft*m/6;for(let r=0;r<Math.ceil(rows);r++){const id=WEFT[Math.floor(r/4)],st=STEPS.find(s=>s.focus===id&&s.light);cx.fillStyle=st?css('--'+st.light):css('--accent');
+    const part=cl(rows-r),y=H-(r+1)*ch+ch*.1,x1=part*W,ltr=r%2===0;
+    for(let c=0;c<n;c++){const x=c*cw;if(ltr?x+cw>x1+.5:x<W-x1-.5)continue;if((r+c)%2===0)cx.fillRect(x-cw*.2,y,cw*1.4,ch*.8);else{cx.fillRect(x-cw*.2,y,cw*.5,ch*.8);cx.fillRect(x+cw*.7,y,cw*.5,ch*.8)}}
+    if(part<1){const sx=ltr?x1:W-x1;cx.fillStyle=css('--navy');cx.beginPath();cx.ellipse(sx,y+ch*.4,16,5,0,0,7);cx.fill()}}}
+
+/* ---------- 切到某一步 ---------- */
+function build(){const s=STEPS[si];
+  const own=DM[s.focus];
+  story.innerHTML=`<div class="step">${s.kicker}</div><h2>${own?`<img id="saAv" alt="" src="${OWNER_IMG[s.focus].badge}">`:''}<span>${s.title}</span></h2><div class="body">${BOARD[si]?`<div class="saB">${BOARD[si]()}</div>`:''}${s.html()}</div>${s.report?`<div class="saRep" hidden>${REPORT.map(r=>{const l={黃:'warn',紅:'bad',綠:'ok'}[r[1]];return `<div><b>${DM[r[0]].name}</b>${l?stamp(l,SHORT[l]):'<span class="stamp">彙整</span>'}<span class="o">${r[2]}</span><span class="a">→ ${r[3]}</span></div>`}).join('')}</div>`+'<div class="nav"><button type="button" id="sRep">看完整會診單</button></div>':''}`;
+  story.scrollTop=0;
+  const rp=story.querySelector('#sRep');if(rp)rp.onclick=()=>{playing=false;showReport()};
+  items=[...story.querySelectorAll('.body p,.body li,.casegrid dt,.tags span,.rate-out>b')].filter(e=>!e.closest('.saB')&&!e.closest('.saRep'));
+  items.forEach(e=>e.classList.add('it'));
+  let t=si===0?1.6:1.9;times=items.map(e=>{const a=t,n=(e.textContent+(e.tagName==='DT'?e.nextElementSibling.textContent:'')).length;t+=e.closest('.tags')?.75:.6+n*.075;return a});
+  tEnd=t+.2;D=si===0?tEnd+4:si===1?tEnd+5:si===7?tEnd+13:tEnd+4.4;active=-1;goal=null;rep.hidden=true}
+function goto(i,t){si=cl(i,0,STEPS.length-1);build();lt=t||0;if(reduce)lt=D-.01}
+renderStep=function(){goto(si,0);playing=!reduce};         // 展示版原有的左右鍵也走這裡
+
+/* ---------- 每一格 ---------- */
+function frame(){const now=performance.now(),dt=Math.min(.25,(now-last)/1000);last=now;if(!storyOn)return;
+  if(playing){lt+=dt*SPEEDS[speed];if(lt>=D){if(auto1&&si<STEPS.length-1&&!reduce)goto(si+1,0);else{lt=D;playing=false}}}
+  flyTo=null;controls.autoRotate=false;if(playing||camDirty){camera1();camDirty=false}
+  const s=STEPS[si],dep=si>=2&&si<=6,w0=innerWidth;
+  // 說明逐條出現
+  let cur=-1;items.forEach((e,i)=>{const k=ease(ramp(lt,times[i],.45));if(k>0)cur=i;e.style.opacity=k;e.style.transform=k<1&&!reduce?`translateY(${(1-k)*10}px)`:'';if(e.tagName==='DT'){e.nextElementSibling.style.opacity=k}
+    const ro=e.parentElement.classList.contains('rate-out')&&e.parentElement;if(ro)ro.style.opacity=k});
+  if(cur!==active){active=cur;if(cur>=0){const e=items[cur],o=e.getBoundingClientRect(),b=story.getBoundingClientRect();if(o.bottom>b.bottom-14)goal=story.scrollTop+o.bottom-b.bottom+18}}
+  if(goal!==null){const g=Math.min(goal,story.scrollHeight-story.clientHeight),r=g-story.scrollTop;if(Math.abs(r)<2||reduce){story.scrollTop=g;goal=null}else story.scrollTop+=r*.25+Math.sign(r)}
+  const bd=story.querySelector('.saB');if(bd){const k=ease(ramp(lt,1.2,.6));bd.style.opacity=k;bd.style.transform=k<1?`translateY(${(1-k)*14}px)`:'';FX[si]&&FX[si](bd,lt)}
+  // 公文與經線
+  const inK=si===0?ramp(lt,tEnd,2.6):1;tubeIn(si===0?ease(inK):1);ride(mail,threads.proc.curve,si===0?inK:0,1.5);
+  const outK=si<1?0:si===1?ramp(lt,tEnd+1.1,2.6):1;DEPT5.forEach(id=>{tubeOut[id](ease(outK));ride(mails[id],threads[id].curve,si===1?outK:0,1.35,true)});
+  // 燈號、島主、回覆單、織布
+  let weft=0;DEPT5.forEach((id,j)=>{const st=STEPS[j+2],d=DM[id],mine=si===j+2,k=si>j+2?1:mine?ramp(lt,tEnd,.7):0;
+    if(k>0&&!d.lit)setLamp(id,st.light);if(k<=0&&d.lit)setLamp(id,null);
+    if(k>0){const z=Math.max(.01,pop(k));d.lamp.scale.setScalar(z);d.halo.scale.setScalar(z*(mine&&k>=1&&!reduce?1.15+.2*Math.sin(now*.005):1))}
+    const sk=mine?ramp(lt,tEnd+1,2.2):0;ride(slips[id],threads[id].curve,sk,1.35);weft+=si>j+2?1:mine?ease(ramp(lt,tEnd+2.2,1.9)):0});
+  if(si===7)weft=5+ease(ramp(lt,1.2,3.2));
+  DEPTS.forEach(d=>{d.lamp.position.y=d.halo.position.y=d.id==='aud'?7:5.5;const on=s.focus===d.id?ease(ramp(lt,.8,.8)):0,z=1+.55*on;d.owner.scale.set(.78*z,1.6*z,1);d.owner.material.depthTest=on<=0;d.owner.renderOrder=on>0?15:0});
+  drawCloth(si===0?0:si===1?outK:1,weft);const n=Math.floor(weft+.001);$('#saCnt').textContent=`已織入 ${n}／6`;
+  // 島上的回覆牌
+  if(dep&&lt>1.2){if(say.hidden)say.hidden=false;const done=lt>=tEnd,key=si+(done?'d':'w');if(say.dataset.k!==key){say.dataset.k=key;say.innerHTML=done?stamp(s.light,`${DM[s.focus].name}：${SHORT[s.light]}`):`${OWNER_NAME[s.focus]} 比對規則中…`}
+    const k=ramp(lt,tEnd,.45);say.style.setProperty('--k',done?2.6-1.6*ease(k):1);say.style.setProperty('--r',done?(-20+20*ease(k))+'deg':'0deg')}else if(!say.hidden)say.hidden=true;
+  // 會診單
+  if(si===7){const tr=tEnd+2,r=story.querySelector('.saRep'),on=lt>=tr;if(r.hidden===on){r.hidden=!on;items.forEach(e=>e.hidden=on);bd.hidden=on;story.querySelectorAll('.body ul').forEach(e=>e.hidden=on);story.scrollTop=0}
+    if(on)[...r.children].forEach((e,i)=>{const k=ease(ramp(lt,tr+.3+i*.9,.5));e.style.opacity=k});const c2=$('#saCv2');if(c2)c2.getContext('2d').drawImage(cv,0,0)}
+  // 播放列
+  [...segs.children].forEach((b,i)=>{b.classList.toggle('now',i===si);b.querySelector('u i').style.transform=`scaleX(${i<si?1:i===si?cl(lt/D):0})`;const L=STEPS[i].light,em=b.querySelector('em'),show=L&&(i<si||(i===si&&lt>=tEnd));em.style.display=show?'block':'none';if(show)em.style.background=css('--'+L)});
+  const fin=si===STEPS.length-1&&lt>=D;$('#saPlay').textContent=playing?'暫停':fin?'重播':'播放';$('#saPrev').disabled=si===0;$('#saNext').disabled=si===STEPS.length-1;
+  camera.setViewOffset(host.clientWidth,host.clientHeight,off.x*host.clientWidth/2,-off.y*host.clientHeight/2,host.clientWidth,host.clientHeight);camera.updateProjectionMatrix()}
+let camDirty=true;panel.insertBefore(story,$('#saSlot'));$('#saLogo').src=document.querySelector('.brand .logo').src;
+function place(){document.body.classList.toggle('wide',min);resize();FIT.clear()}
+addEventListener('resize',()=>{FIT.clear();camDirty=true});
+const loop0=loop;loop=function(){frame();loop0()};
+
+/* ---------- 開始、結束、操作 ---------- */
+function baseLines(v){DEPTS.forEach(d=>threads[d.id].mat.visible=v);lateral.forEach(l=>l.th.mat.visible=v)}   // 原本的淡線會在島上切出白痕，播放時先收起
+const start0=startStory,close0=closeStory;
+startStory=function(){document.body.classList.add('sa');[bar,panel].forEach(e=>e.hidden=false);min=false;place();camDirty=true;last=performance.now();start0();setLit([]);baseLines(false);weftIds=[];drawFabric()};
+closeStory=function(){document.body.classList.remove('sa');playing=false;[bar,panel,say].forEach(e=>e.hidden=true);document.body.classList.remove('wide');baseLines(true);resize();tubeIn(0);mail.visible=false;DEPT5.forEach(id=>{tubeOut[id](0);mails[id].visible=slips[id].visible=false});
+  DEPTS.forEach(d=>{d.owner.scale.set(.78,1.6,1);d.owner.material.depthTest=true;d.owner.renderOrder=0;d.lamp.position.y=d.halo.position.y=7.4;d.lamp.scale.setScalar(1);d.halo.scale.setScalar(1)});rep.hidden=true;close0();setShift()};
+segs.innerHTML=NAMES.map((n,i)=>`<button type="button" data-i="${i}" aria-label="跳到第 ${i+1} 步 ${n}"><span><em></em><b style="font-weight:inherit">${n}</b></span><u><i></i></u></button>`).join('');
+segs.onclick=e=>{const b=e.target.closest('button');if(b){goto(+b.dataset.i,0);playing=!reduce;camDirty=true}};
+function toggle(){if(lt>=D){if(si<STEPS.length-1)goto(si+1,0);else goto(0,0);playing=!reduce}else playing=!playing;camDirty=true}
+$('#saPlay').onclick=toggle;
+$('#saPrev').onclick=()=>{goto(si-1,0);playing=!reduce;camDirty=true};$('#saNext').onclick=()=>{goto(si+1,0);playing=!reduce;camDirty=true};
+$('#saSpeed').onclick=e=>{speed=(speed+1)%SPEEDS.length;e.target.textContent=SPEEDS[speed]+'×'};
+$('#saMode').onclick=e=>{auto1=!auto1;e.target.textContent=auto1?'自動接續':'每步停下'};
+$('#saMinB').onclick=e=>{min=!min;place();camDirty=true;e.target.textContent=min?'顯示說明':'只看島嶼'};
+$('#saBig').onclick=e=>{bPresent.click();const on=document.documentElement.classList.contains('present');e.target.textContent=on?'一般字級':'放大字級';e.target.setAttribute('aria-pressed',on)};
+$('#saEnd').onclick=()=>closeStory();
+document.addEventListener('keydown',e=>{if(!storyOn)return;if(e.key===' '&&!/BUTTON|INPUT|SELECT/.test(e.target.tagName)&&rep.hidden){e.preventDefault();toggle()}if(e.key==='ArrowRight'||e.key==='ArrowLeft')camDirty=true});
+window.__story={goto:(i,t)=>{goto(i,t);camDirty=true;playing=false},play:()=>{playing=true},state:()=>({si,lt,D,tEnd,playing,rep:!rep.hidden}),len:()=>STEPS.map((_,i)=>{goto(i,0);return +D.toFixed(1)})};
+const bl=$('#bStory');bl.textContent='劇本一：動畫走查';
+if(window.STORY_AUTOSTART)startStory();
+})();
+</script>
