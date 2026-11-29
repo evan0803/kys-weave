@@ -337,3 +337,76 @@
 - 改了哪些檔：沒改程式，只更新本日誌。未 commit
 - 卡住的地方：無
 - 需要 Evan 決定的事：照 `out/live/冰水主機實跑步驟_20261115.md` 用第 10 版實跑，對照第 5 步的參考判斷
+
+### 2026-11-19（乙案第一階段：案例 v2＋到廠成本自動試算）
+- 完成（**未發布、未 commit**；成本換算卡等 C 線規格與 Evan 點頭後才做）：
+  1. **案例 v2**：`out/test-cases/模擬測試_冰水主機三家報價分析_v2.xlsx`，由 `tools/live/make_case_v2.py` 從 v1 產生（可重跑）。照乙案規格第 1 節：
+     - 拿掉工程項目（安裝配管、勞安吊裝、內陸運輸）；報價合計 A 20,080,000／B 19,450,000／C 16,042,514
+     - B 改日本原廠 CIF 基隆：設備 JPY 88,000,000、技師 JPY 3,000,000（淨額給付），避震器與保養由台灣分公司報新台幣
+     - C 改 FOB 上海：設備 USD 503,165；匯率假設 JPY 0.21、USD 31.60
+     - 工作表 1 加「貨物資料」「報價範圍」兩列；工作表 2 加「原幣」「原幣金額」欄；工作表 6 加「技師費稅負條款」欄
+     - 工作表 4 TCO：CAPEX 改用到廠成本（另留「報價合計」欄），排名 A 96.6＞B 90.4＞C 84.0，與規格一致
+     - 新增「7 進口試算資料」：一家一列，欄位固定（廠商代稱、貿易條件、起運港、幣別、設備原幣、技師費原幣、技師費稅負條款、其他台幣項目合計、櫃型、櫃數）
+     - v1 備份：`.claude/backups/模擬測試_冰水主機三家報價分析_v1.xlsx.bak-20261119-v2`（v1 原檔也還在）
+  2. **試算程式** `tools/live/landed_cost.js`（瀏覽器與 Node 共用）：讀「7 進口試算資料」＋ `out/rules.json` 的 `ref_tables`，算式照乙案規格第 2 節。查不到費率時列為「缺參考數據」，不自己補數字；貿易條件看不懂時不加進口費用並註記
+     - 已接 B 線正式格式（`freight_usd` 矩陣、`fees` 內含關稅與推貿費率、`tax.wht_rate`、`tech_fee_in_duty_base`），也接受示範檔格式
+     - `rules.json` 沒有 `ref_tables` 時，`build_live.py` 改用 `tools/live/ref_tables_demo.json`（示範值）並印出提醒
+  3. **實測版**：`build_live.py` 的冰水主機範例改指 v2，並把試算程式內嵌進頁面；上傳或載入 Excel 時程式自動試算。算好的數字放進三種提示詞（整理重點、自我檢查、各部門會診），並寫明「由程式計算，請直接引用，不要自己重算」。自我檢查提示詞的四捨五入例子改成 v2 數字（1,604 萬／16,042,514）
+- 改了哪些檔：`tools/live/make_case_v2.py`（新）、`tools/live/landed_cost.js`（新）、`tools/live/ref_tables_demo.json`（新）、`tools/test/landed_cost.test.js`（新）、`tools/live/build_live.py`、`tools/live/live.template.html`、`tools/test/live_smoke.js`；重產 `out/live/kys-live.html`。備份 `.claude/backups/*.bak-20261119-landed`
+- 驗證結果：
+  - `node tools/test/landed_cost.test.js`：30 項全通過。用 B 線正式 `rules.json` 算出 A 20,080,000、B 20,145,892、C 16,672,100；分項（海運 12.6、保險 2.6、關稅 46.2／40.1、推貿 0.7／0.6、港雜 6.9、扣繳 15.8 萬）與匯率 ±5%（B 95.6、C 80.3 萬）都對；v2 Excel 第 7 頁與測試資料一致；示範檔格式也算出相同結果
+  - `node tools/test/live_smoke.js`：主控台錯誤 0；三種提示詞都含「到廠成本 NT$20,145,892」與「不要自己重算」；其餘舊檢查照常通過；國內備品範例沒有第 7 頁，不試算、不報錯
+  - 附帶發現：決標前挑到的規則合計 74 條（測試註解寫 73），應是 B 線新增 F-12，非本次改動造成
+- 預期燈號變化（待真實 AI 實跑）：國際事務處可能由黃變紅（T-05 C 廠中國製、T-02 三家條件不同、T-03 B 廠 CIF 保險）；財務處維持紅並可能多出 F-04（B 廠日圓約 1,911 萬）；會計處黃（A-03、A-04 淨額給付）；稽核／聯稽紅不變
+- 還沒做：成本換算卡畫面、會診單（CSV／文字檔）加入試算表、發布
+- 需要 Evan 決定的事：① 成本換算卡設計稿（C 線）是否同意；② 工作表 4 的「對預算」改用到廠成本（B +10.1%、C −8.9%），規格表原寫的是報價對預算（B +6.3%、C −12.3%），以哪個為準
+
+### 2026-11-19（乙案第二階段：成本換算卡＋發布第 11 版）
+- 依主控通知（Evan 11/19 定案 `docs/design/04_成本換算卡規格.md` v1.0），把成本換算卡做進實測版並發布
+- 完成：
+  1. 結果頁（非會診中）在預算那一行之後、一般檢查清單之前加「成本換算卡」：三家摘要、帶狀圖（到廠成本與匯率 ±5%）、三句結論、費用明細（預設收合，表下有進位說明）、底部示範試算與匯率小字。數字全部來自 `landed_cost.js`，不寫死
+  2. 三句結論用固定句型代入（不呼叫 AI），條件不成立時換備用句、某部門條件都不成立就不列
+  3. 國際事務處、財務處、會計處卡片加「看成本換算」連結，點了捲到卡片、焦點移到標題；稽核／聯稽沒有
+  4. 會診單 CSV（各部門意見之後、一般檢查之前，數字不加千分位）與文字檔加「成本換算」區塊與三句結論
+  5. 新色 `--track`（淺 #c5d0da、深 #3a4c5e，兩個深色區塊都加）；卡片 class 一律 `cc-` 開頭，避免和既有 `.row`、`.dept`、`.legend` 撞名
+  6. 修正：瀏覽器草稿原本只存檔案文字，接續草稿後成本換算卡會消失；改成草稿一併存試算結果
+- 和規格的小差異（供 C 線知悉）：
+  - 三家摘要的貿易條件小字由程式依第 7 頁組成（「國內交貨到廠」「CIF 基隆・日圓」「FOB 上海・美元」），沒有放「美系總代理」等身分，因為身分只在 AI 整理結果裡，不是程式確定讀得到的資料
+  - 「加計」「比 A 廠多／少」用畫面上已四捨五入的萬元相減（C 加計 62.9，與規格驗收值一致；若用元相減會是 63.0）
+  - 給 AI 的到廠成本文字放在所有單位的提示裡（以元為單位），不只國際事務、財務、會計三個
+- 改了哪些檔：`tools/live/live.template.html`、`tools/live/landed_cost.js`（結果多帶稅率與費用）、`tools/test/live_smoke.js`（加成本換算卡檢查）、`tools/test/costcard_dark_shot.js`（新，深色截圖）；重產 `out/live/kys-live.html`
+- 驗證結果：
+  - `node tools/test/landed_cost.test.js`：30 項通過
+  - `node tools/test/live_smoke.js`：主控台錯誤 0；規格第 7 節逐條：位置在預算列之後、一般檢查之前；會診中不出現；國內備品不出現；明細表逐格與 2.3 節一致（含「—」「已含（CIF）」）；衍生數字 69.6、62.9、6.6、340.8；三句結論與示範句逐字相同、重點粗體；明細預設收合、點兩下可開關、摘要列高 44px；沒有紅黃綠、三家外框底色相同、沒有「最低」；連結只在三個單位、點了焦點到卡片標題；CSV、文字檔都有區塊且順序對；375px 無橫向捲動、三欄、明細表不溢出、到廠成本 20px
+  - `node tools/test/offline_smoke.js` 錯誤 0；深色模式 `--track`＝#3a4c5e、無錯誤
+  - 截圖（已親自看過）：`out/live_costcard_20261119.png`（明細展開）、`out/live_costcard_mobile_20261119.png`、`out/live_costcard_dark_20261119.png`、`out/live/live_done.png`
+- 發布：https://claude.ai/artifact/W4St2o7bT4np1AUH1FnG2r **第 11 版**（版本代碼 1795085391-ec89），沒有另開新成品，權限沿用（呼叫 Claude、下載），仍為私人。發布前比對線上第 10 版，只有我們自己的內容、沒有別人的改動；發布後下載線上頁面檔，確認含成本換算卡、試算程式、v2 案例與參考數據表
+- Evan 實跑注意：
+  - 按「用範例試試」載入的是 v2 案例（檔名 `…_v2.xlsx`）；自己上傳的 Excel 必須有「7 進口試算資料」頁，成本換算卡才會出現
+  - 預期燈號：國際事務處可能由黃變紅（T-05 C 廠中國製）；財務處紅（F-07、F-11，另可能多 F-04 B 廠日圓）；會計處黃（A-03、A-04 淨額給付）；稽核／聯稽紅
+  - 看 AI 的建議有沒有直接引用程式算的數字（例如 B 廠到廠成本 2,014.6 萬、扣繳稅 15.8 萬）；若 AI 自己另算出不同數字，記下來回報
+  - 成本換算卡的三句結論是程式寫的，不會隨 AI 變動
+- 未 commit
+
+### 2026-11-19（主控：實測版退回第 10 版內容）
+- Evan 決定期中只講知識層，資料層（參考數據表、到廠成本、成本換算卡、案例 v2）留到期末。
+- 主控已把實測版退回第 10 版內容：用 git 4b9a1df 的 `live.template.html` 與 `build_live.py` 邏輯，規則用 `out/rules.json` 去掉 F-12、`ref`、`ref_tables`（126 條），案例用 v1 Excel（與備份 `.bak-20261119-v2` 相同）。4b9a1df 版 `live_smoke.js` 通過，errors 為空。
+- 發布：https://claude.ai/artifact/W4St2o7bT4np1AUH1FnG2r 線上第 12 版（1795095053-f287）。第 11 版原檔備份：`out/live/v11_backup/index.html`。
+- 注意：**12/10 期中報告前，不要用現行 `build_live.py` 重產並發布**，否則資料層會跑回去。工作檔中的 11/19 改動（成本換算卡等）保留不動，期末再發布。
+
+### 2026-11-24（劇本一動畫走查：設計稿）
+- Evan 要把展示版「劇本一：逐步走查」做成動畫。已做設計稿，**`index.html` 未改、未 commit、未推送**，待 Evan 確認再上展示版。
+- 做法：`tools/story/story_anim.html`（動畫層）由 `tools/story/build_story.py` 插進 `index.html` 的副本；文字取自 `STEPS`、`REPORT`，不另寫。輸出 `out/story/story-artifact.html`（成品版）與 `out/story/劇本一動畫_離線版.html`（斷網可開）。
+- 設計稿（私人）：https://claude.ai/artifact/HFFR9Rn4P9KCAmhBHoNbpk
+- 測試：`node tools/test/story_smoke.js`（斷網、自動播完、倒退、每步停下、減少動態、手機與深色截圖），錯誤為空；全長約 3 分鐘（177 秒）。
+- 待 Evan 決定：①走查順序目前照網頁「稽核→聯稽」，與 11/07 決策「稽核處固定最後回覆」不同 ②標籤「多國零件」在案件資料裡沒有對應欄位 ③派案圖的標籤與部門對應，是依展示版規則推的，待確認。
+- 同日 v2（Evan 看後意見：面板遮住六座島）：說明與圖解改為左側固定欄、播放列固定在底部，島嶼獨占其餘畫面；鏡頭自動框住六座島與廣場；公文縮小、燈號貼近島；最後的會診單改在側欄逐列出現。測試新增「六座島是否完整在畫面內」（5 種螢幕尺寸 × 8 步，全部通過）。v1 動畫層備份 `out/story/story_anim_v1.html`。
+- 同日：Evan 同意放進展示版。已用 `python tools/story/build_story.py --apply` 更新 `index.html`（只新增 234 行，原有內容一行未改；備份 `.claude/backups/index.html.bak-20261124`）。按鈕改名「劇本一：動畫走查」，開頁不自動播。測試：`node tools/test/story_index.js`、`npm test`、離線版重產與 `offline_smoke.js` 全部通過、錯誤為空。**未 commit、未推送**，等 Evan 說「提交並推送」；推送時只放 `index.html`、`tools/story/`、`tools/test/story_*.js`，11/19 的資料層改動不一起放。
+- 同日：Evan 說「提交並推送」，已推送 7039a56（`index.html`、`tools/story/`、`tools/test/story_*.js` 共 5 個檔）。公開網址實查：`node tools/test/story_index.js https://evan0803.github.io/kys-weave/` 全部通過、錯誤為空。三件內容（稽核／聯稽順序、「多國零件」、標籤對應）仍待 Evan 決定；請主控更新 PROJECT.md 與 Notion 看板。
+
+### 2026-11-25（主控：展示版加第七座島「法制典章館」，籌備中）
+- Evan 定名並同意設計稿（https://claude.ai/artifact/CBe1HksvvnSmzgXVtAcWDy ）。只呈現框架：沒有島主、燈號、規則，不參與會診；不放進 `DEPTS`，所以一鍵會診、入口、走查都不受影響。
+- 改了哪些檔：`index.html`（只新增 42 行，原有內容一行未改；備份 `.claude/backups/index.html.bak-20261125`）、`tools/legal/`（新：`build_legal.py`、`legal_layer.html`、`legal.webp`）、`tools/test/legal_smoke.js`（新）、重產離線版。
+- 怎麼更新：改 `legal_layer.html` 或換 `legal.webp` 後跑 `python tools/legal/build_legal.py --apply`（可重複執行）。和 `build_story.py --apply` 互不影響。換島圖時 `TOP`、`CY` 要重算。
+- 驗證：`npm test`、`story_index.js`、`legal_smoke.js`（展示版與離線版各一次）、`offline_smoke.js` 錯誤都是空；`DEPTS` 仍是 6、一鍵會診 6 張卡片、走查時隱藏。`story_index.js` 的「清單」由 6 變 7 是預期結果。
+- **未 commit、未推送**。推送時只放 `index.html`、`tools/legal/`、`tools/test/legal_smoke.js`，11/19 的資料層改動不一起放。實測版沒有動。

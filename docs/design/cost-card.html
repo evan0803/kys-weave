@@ -1,0 +1,239 @@
+<title>經緯島成本換算卡</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<style>
+/* 版面：沿用實測版色票與字型（視覺識別 B 案：顏色只給燈號，本卡不用紅黃綠）。卡片放在各單位卡片之後、下載會診單之前。
+   結構：標題 → 三家到廠成本（摘要）→ 匯率帶狀圖 → 三句結論 → 費用明細（預設收合）→ 小字 */
+:root{
+  --bg:#eef2f5; --paper:#ffffff; --ink:#1d2a36; --muted:#4f5d6a; --line:#d3dbe2; --soft:#f6f8fa;
+  --navy:#16324f; --dept-fg:#3d4a57; --dept-tint:#eef1f4; --sel:#e3e9f4; --track:#c5d0da;
+  --f-display:"Noto Serif TC","PMingLiU","Songti TC",serif;
+  --f-body:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1a26; --paper:#17222e; --ink:#e6edf3; --muted:#a3b2c0; --line:#2a3a4b; --soft:#1d2a37;
+  --navy:#9cc7e6; --dept-fg:#c9d3dc; --dept-tint:#1f2b37; --sel:#1d3048; --track:#3a4c5e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a26; --paper:#17222e; --ink:#e6edf3; --muted:#a3b2c0; --line:#2a3a4b; --soft:#1d2a37;
+  --navy:#9cc7e6; --dept-fg:#c9d3dc; --dept-tint:#1f2b37; --sel:#1d3048; --track:#3a4c5e; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+main{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+svg.i{flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums}
+h1,h2{font-family:var(--f-display);margin:0;text-wrap:balance}
+
+/* 設計稿外框說明 */
+.draft{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;font-size:13px;color:var(--muted)}
+.draft b{color:var(--ink);font-size:15px}
+.tag{border:1px dashed var(--dept-fg);color:var(--dept-fg);border-radius:999px;padding:1px 10px;font-size:12px}
+.ghost{border:1px dashed var(--line);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:13px;display:flex;gap:10px;align-items:center}
+
+/* 卡片 */
+.cc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.cc-head{display:flex;gap:12px;align-items:flex-start}
+.cc-head .ic{color:var(--navy);margin-top:2px}
+.cc-head h2{font-size:21px;color:var(--navy)}
+.cc-head p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+
+/* 三家摘要 */
+.vend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.v{background:var(--soft);border-radius:12px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.v .who{font-weight:700;font-size:15px}
+.v .term{font-size:12px;color:var(--muted);line-height:1.4;min-height:2.8em}
+.v .q{font-size:13px;color:var(--muted);margin-top:6px}
+.v .q s{text-decoration:none}
+.v .land{font-size:26px;font-weight:700;color:var(--ink);line-height:1.2}
+.v .land small{font-size:12px;font-weight:500;color:var(--muted);margin-left:2px}
+.v .add{font-size:12px;color:var(--muted)}
+.v .fx{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px}
+.v .fx b{font-size:15px}
+.v .fx span{color:var(--muted);font-size:12px;display:block}
+.mock{flex-wrap:wrap;justify-content:space-between;color:var(--muted)}
+.mock b{color:var(--dept-fg)}
+.jump{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1px solid var(--dept-fg);border-radius:10px;color:var(--navy);font-weight:700;font-size:14px;text-decoration:none;background:var(--paper)}
+.jump:focus-visible,#ccTitle:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.tnote{margin:8px 0 0;font-size:12px;color:var(--muted)}
+
+/* 帶狀圖 */
+.strip{display:flex;flex-direction:column;gap:8px}
+.strip h3{margin:0;font-size:14px;font-weight:700}
+.row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center}
+.row .lab{font-weight:700;font-size:14px;text-align:center}
+.trk{position:relative;height:30px;border-radius:6px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.trk .rng{position:absolute;top:9px;height:12px;border-radius:6px;background:var(--track)}
+.trk .q{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--muted);background:var(--paper)}
+.trk .l{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--navy);border:2px solid var(--paper)}
+.ref{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--dept-fg)}
+.axis{position:relative;height:18px;margin-left:36px;font-size:11px;color:var(--muted)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-left:36px}
+.legend i{display:inline-block;vertical-align:-2px;margin-right:4px}
+.k-q{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted)}
+.k-l{width:12px;height:12px;border-radius:50%;background:var(--navy)}
+.k-r{width:18px;height:8px;border-radius:4px;background:var(--track);vertical-align:0!important}
+.k-a{width:0;height:12px;border-left:1.5px dashed var(--dept-fg)}
+
+/* 三句結論 */
+.find{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.find li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--dept-tint)}
+.dept svg{margin-right:6px}
+.dept{display:flex;align-items:center;gap:0;color:var(--dept-fg);font-size:13px;font-weight:700;white-space:nowrap;padding-top:2px}
+.dept em{font-style:normal;font-weight:500}
+.find p{margin:0;font-size:15px}
+.find b{color:var(--navy)}
+
+/* 明細 */
+details.dt{border:1px solid var(--line);border-radius:12px}
+details.dt>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;padding:8px 14px;font-weight:700;font-size:15px;color:var(--navy)}
+details.dt>summary::-webkit-details-marker{display:none}
+details.dt>summary .chev{transition:transform .2s}
+details.dt[open]>summary .chev{transform:rotate(90deg)}
+details.dt>summary small{font-weight:400;color:var(--muted);font-size:13px}
+details.dt>summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:12px}
+.tw{padding:0 14px 12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;color:var(--muted);font-weight:500}
+thead th b{display:block;color:var(--ink);font-size:14px}
+td.na{color:var(--muted)}
+td.inc{color:var(--muted);font-size:12px}
+tr.base td{font-weight:500}
+tr.tot td{font-weight:700;border-bottom:2px solid var(--ink);border-top:2px solid var(--ink)}
+tr.fxr td{color:var(--muted);font-size:13px;border-bottom:0}
+.lb small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.foot{font-size:12px;color:var(--muted);margin:0;display:flex;flex-direction:column;gap:2px}
+
+/* 設計註記 */
+.notes{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:16px 18px;font-size:14px}
+.notes h2{font-size:17px;margin-bottom:6px}
+.notes ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.notes .q{color:var(--muted)}
+
+@media (max-width:520px){
+  .cc{padding:16px 14px}
+  .vend{gap:6px}
+  .v{padding:10px 8px 8px}
+  .v .land{font-size:20px}
+  .v .land small{display:block;margin:0}
+  .v .who{font-size:14px}
+  .v .term{min-height:4.2em}
+  details.dt>summary small{display:none}
+  .find li{grid-template-columns:minmax(0,1fr)}
+  .tw{padding:0 10px 10px}
+  table{font-size:13px}
+  th,td{padding:6px 3px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<main>
+  <div class="draft"><b>成本換算卡・設計稿 v1.0</b><span class="tag">Evan 2026-11-19 定案</span><span>C 線・2026-11-19・數字依乙案規格第 2 節（日圓 0.21、美元 31.60）</span></div>
+
+  <div class="ghost"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>（實測版會診結果：結論總覽、送案前自我檢查、各單位卡片……）</div>
+
+  <div class="ghost mock"><span><b>國際事務處</b> 卡片（示意）・建議、證據、回覆按鈕……</span>
+    <a href="#costCard" class="jump" id="jumpDemo"><svg class="i" width="16" height="16" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M12 5a2 2 0 1 0 0-.01M12 7v14M8 10h8M5 14a7 7 0 0 0 14 0M5 14l-1.5 1.5M19 14l1.5 1.5"/></svg>看成本換算</a></div>
+
+  <section class="cc" id="costCard" aria-labelledby="ccTitle">
+    <div class="cc-head">
+      <span class="ic"><svg class="i" width="26" height="26" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M12 5a2 2 0 1 0 0-.01M12 7v14M8 10h8M5 14a7 7 0 0 0 14 0M5 14l-1.5 1.5M19 14l1.5 1.5"/></svg></span>
+      <div><h2 id="ccTitle" tabindex="-1">成本換算卡</h2><p>三家報價換成「到廠成本」後再比較・單位：新台幣萬元</p></div>
+    </div>
+
+    <div class="vend" id="vend"></div>
+
+    <div class="strip" aria-label="到廠成本與匯率變動範圍">
+      <h3>到廠成本與匯率 ±5% 的範圍</h3>
+      <div id="rows" style="display:flex;flex-direction:column;gap:4px"></div>
+      <div class="axis num" id="axis"></div>
+      <div class="legend"><span><i class="k-q"></i>報價合計</span><span><i class="k-l"></i>到廠成本</span><span><i class="k-r"></i>匯率 ±5%</span><span><i class="k-a"></i>A 廠到廠成本</span></div>
+    </div>
+
+    <ul class="find" aria-label="三句結論">
+      <li><span class="dept"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M12 5a2 2 0 1 0 0-.01M12 7v14M8 10h8M5 14a7 7 0 0 0 14 0M5 14l-1.5 1.5M19 14l1.5 1.5"/></svg>國際事務處<em>・國際航港</em></span>
+        <p>B 廠報價比 A 廠便宜 63 萬，換成到廠成本後<b>反而貴 6.6 萬</b>。</p></li>
+      <li><span class="dept"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 9v-1.5M12 16.5V15M7 20v1M17 20v1"/></svg>財務處<em>・財務金庫</em></span>
+        <p>B 廠和 A 廠的差距完全取決於匯率；日圓變動 ±5%，<b>B 廠成本就差 ±95.6 萬</b>。</p></li>
+      <li><span class="dept"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M4 15h16M8 6.5h.01M11 6.5h.01M9 12h.01M13 12h.01M16 12h.01M8 17.5h.01M14 17.5h.01"/></svg>會計處<em>・會計帳房</em></span>
+        <p>合約上「淨額給付」這一句，<b>讓我方多付 15.8 萬</b>；改成稅金內含，B 廠才回到比 A 廠便宜。</p></li>
+    </ul>
+
+    <details class="dt" id="ccDetail">
+      <summary><svg class="i chev" width="18" height="18" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>看費用明細<small>報價合計＋6 項費用＝到廠成本</small></summary>
+      <div class="tw"><table class="num" id="tbl"></table><p class="tnote">各項四捨五入至萬元，加總可能與合計差 0.1 萬</p></div>
+    </details>
+
+    <div class="foot">
+      <p style="margin:0">示範試算，費率與稅率待各部門確認。</p>
+      <p style="margin:0">匯率：日圓 0.21、美元 31.60。</p>
+    </div>
+  </section>
+
+  <div class="ghost"><svg class="i" width="18" height="18" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>（下載會診單：Excel／文字檔）</div>
+
+  <section class="notes" aria-labelledby="nTitle">
+    <h2 id="nTitle">設計說明（Evan 2026-11-19 定案）</h2>
+    <ol>
+      <li>位置：各單位卡片之後、下載會診單之前。只有案件檔裡有「貨物資料」與貿易條件時才出現。</li>
+      <li>顏色：只用深藍與灰，不用紅黃綠；三家同樣外框，只列數字，不標最低。</li>
+      <li>先看結論：三家到廠成本、帶狀圖、三句結論直接顯示；費用明細預設收合，點「看費用明細」才展開。</li>
+      <li>三句結論由程式依固定句型代入數字，不交給 AI 撰寫。</li>
+      <li>國際事務處、財務處、會計處卡片各有「看成本換算」連結，點了跳到本卡（上方虛線框示範）。</li>
+      <li>下載的會診單（CSV、文字檔）也帶成本換算區塊與三句結論。</li>
+      <li>C 廠到廠成本以程式算出的 16,672,100 元（1,667.2 萬）為準；明細逐項加總 1,667.1 是進位差異，明細下方有小字說明。</li>
+    </ol>
+  </section>
+</main>
+
+<script>
+// 示範數字（乙案規格第 2 節）。實作時由程式依案例與參考表算出，不寫死。
+const V = [
+  {k:"A", who:"A 廠", term:"美系總代理・國內交貨到廠", quote:2008.0, cells:[null,null,null,null,null,null], land:2008.0, fx:0,    fxCur:"新台幣報價，不受影響"},
+  {k:"B", who:"B 廠", term:"日系原廠・CIF 基隆・日圓", quote:1945.0, cells:["inc","inc",46.2,0.7,6.9,15.8], land:2014.6, fx:95.6, fxCur:"日圓 ±5%"},
+  {k:"C", who:"C 廠", term:"貿易商（中國製）・FOB 上海・美元", quote:1604.3, cells:[12.6,2.6,40.1,0.6,6.9,null], land:1667.2, fx:80.3, fxCur:"美元 ±5%"}
+];
+const ROWS = [["海運費",""],["保險費",""],["關稅","2.5%"],["推貿費","0.04%"],["港雜、報關、拖運",""],["淨額給付的扣繳稅",""]];
+const f1 = n => n.toLocaleString("zh-TW",{minimumFractionDigits:1,maximumFractionDigits:1});
+const A = V[0];
+// 「看成本換算」：捲到本卡並把焦點移到標題
+document.getElementById("jumpDemo").onclick = e => {
+  e.preventDefault();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("costCard").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+  document.getElementById("ccTitle").focus({preventScroll: true});
+};
+
+document.getElementById("vend").innerHTML = V.map(v=>{
+  const add = +(v.land - v.quote).toFixed(1);
+  const vsA = v===A ? "" : (v.land>A.land ? `比 A 廠多 ${f1(v.land-A.land)}` : `比 A 廠少 ${f1(A.land-v.land)}`);
+  return `<div class="v">
+    <span class="who">${v.who}</span><span class="term">${v.term}</span>
+    <span class="q num">報價 ${f1(v.quote)}</span>
+    <span class="land num">${f1(v.land)}<small>到廠成本</small></span>
+    <span class="add num">${add? "加計 "+f1(add) : "報價即到廠"}${vsA?"・"+vsA:""}</span>
+    <div class="fx num">匯率影響 <b>${v.fx?"±"+f1(v.fx):"0"}</b><span>${v.fxCur}</span></div>
+  </div>`;}).join("");
+
+// 帶狀圖：刻度 1,550～2,150 萬
+const LO=1550, HI=2150, p = x => ((x-LO)/(HI-LO)*100).toFixed(2)+"%";
+document.getElementById("rows").innerHTML = V.map(v=>`<div class="row"><span class="lab">${v.k}</span>
+  <div class="trk" role="img" aria-label="${v.who}：報價 ${f1(v.quote)}，到廠成本 ${f1(v.land)}${v.fx?"，匯率 ±5% 影響 ±"+f1(v.fx):""}">
+    <span class="ref" style="left:${p(A.land)}"></span>
+    ${v.fx?`<span class="rng" style="left:${p(v.land-v.fx)};width:calc(${p(v.land+v.fx)} - ${p(v.land-v.fx)})"></span>`:""}
+    <span class="q" style="left:${p(v.quote)}"></span><span class="l" style="left:${p(v.land)}"></span>
+  </div></div>`).join("");
+document.getElementById("axis").innerHTML = [1600,1800,2000].map(t=>`<span style="left:${p(t)}">${t.toLocaleString("zh-TW")}</span>`).join("");
+
+// 明細表
+const cell = c => c===null ? '<td class="na">—</td>' : c==="inc" ? '<td class="inc">已含（CIF）</td>' : `<td>${f1(c)}</td>`;
+document.getElementById("tbl").innerHTML =
+  `<thead><tr><th scope="col">項目</th>${V.map(v=>`<th scope="col"><b>${v.who}</b>${v.term.split("・")[1]}</th>`).join("")}</tr></thead><tbody>
+  <tr class="base"><td class="lb">報價合計</td>${V.map(v=>`<td>${f1(v.quote)}</td>`).join("")}</tr>
+  ${ROWS.map((r,i)=>`<tr><td class="lb">＋${r[0]}${r[1]?`<small>${r[1]}</small>`:""}</td>${V.map(v=>cell(v.cells[i])).join("")}</tr>`).join("")}
+  <tr class="tot"><td class="lb">＝到廠成本</td>${V.map(v=>`<td>${f1(v.land)}</td>`).join("")}</tr>
+  <tr class="fxr"><td class="lb">匯率 ±5% 影響</td>${V.map(v=>`<td>${v.fx?"±"+f1(v.fx):"0"}</td>`).join("")}</tr></tbody>`;
+</script>
