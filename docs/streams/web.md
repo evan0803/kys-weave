@@ -410,3 +410,6 @@
 - 怎麼更新：改 `legal_layer.html` 或換 `legal.webp` 後跑 `python tools/legal/build_legal.py --apply`（可重複執行）。和 `build_story.py --apply` 互不影響。換島圖時 `TOP`、`CY` 要重算。
 - 驗證：`npm test`、`story_index.js`、`legal_smoke.js`（展示版與離線版各一次）、`offline_smoke.js` 錯誤都是空；`DEPTS` 仍是 6、一鍵會診 6 張卡片、走查時隱藏。`story_index.js` 的「清單」由 6 變 7 是預期結果。
 - **未 commit、未推送**。推送時只放 `index.html`、`tools/legal/`、`tools/test/legal_smoke.js`，11/19 的資料層改動不一起放。實測版沒有動。
+
+### 2026-11-29（劇本一動畫：三件內容先不改）
+- Evan 決定稽核／聯稽順序、「多國零件」標籤、派案標籤對應三件**先不改**，公開版維持 7039a56 的內容。之後要改時，改 `tools/story/story_anim.html` 或 `index.html` 的 `STEPS`，再跑 `python tools/story/build_story.py --apply` 與 `node tools/test/story_index.js`。
